@@ -1063,7 +1063,7 @@ async function openLibrary() {
     const tiles = await api('/api/tiles');
     if (!tiles.length) { list.innerHTML = '<p class="lib-empty">No tiles yet. Save one in step 5.</p>'; return; }
     list.innerHTML = tiles.map((t) => `<div class="lib-item">
-      ${t.photo ? `<img src="${t.photo}" alt="">` : '<span class="ph"></span>'}
+      ${t.photo ? `<img src="${esc(t.photo)}" alt="">` : '<span class="ph"></span>'}
       <div><span class="t">${esc(t.title?.en || t.title?.ms || t.subject || 'Untitled')}</span>
       <span class="meta num">${new Date(t.createdAt).toLocaleDateString()} · ${t.taps} listens · ${t.printed} prints${t.approved ? '' : ' · not approved'}</span></div>
       <div class="acts"><a class="btn sm ghost" href="/t/${t.id}" target="_blank">Tap page</a><button class="btn sm" data-open="${t.id}">Open</button><button class="btn sm ghost icon" data-del="${t.id}" aria-label="Remove"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 7h14M10 7V5h4v2M7 7l1 13h8l1-13"/></svg></button></div>

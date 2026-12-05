@@ -57,6 +57,19 @@ function listTiles() {
     .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
 }
 const EDITABLE = ['subject', 'category', 'title', 'tour', 'facts', 'braille', 'touch_tips', 'approved', 'approvedBy', 'settings', 'model', 'stats', 'defaultLang', 'photo', 'ai'];
+// File links in a tile may only point at this server's own files
+const FILE_URL = { photo: /^\/files\/uploads\/[\w.-]+$/, model: /^\/files\/models\/[\w.-]+$/ };
+function applyEdits(t, body) {
+  for (const k of EDITABLE) {
+    if (!(k in body)) continue;
+    const v = body[k];
+    if (k === 'photo' && v != null && !FILE_URL.photo.test(String(v))) continue;
+    if (k === 'model' && v != null && (typeof v !== 'object' || (v.url != null && !FILE_URL.model.test(String(v.url))))) continue;
+    t[k] = v;
+  }
+}
+// Only mesh files come out of a ZIP, each at most 400 MB unpacked (guards against zip bombs)
+const unzipMeshes = (buf) => unzipSync(buf, { filter: (f) => /\.(stl|glb|3mf|obj|fbx)$/i.test(f.name) && f.originalSize < 400 * 1048576 });
 
 /* ---------------- network helpers ---------------- */
 function lanIPs() {
@@ -147,7 +160,7 @@ app.get('/api/models/:kind/:taskId', wrap(async (req, res) => {
 
 function extractIfZip(name) {
   if (!name.endsWith('.zip')) return name;
-  const files = unzipSync(new Uint8Array(fs.readFileSync(dir('models', name))));
+  const files = unzipMeshes(new Uint8Array(fs.readFileSync(dir('models', name))));
   const pick = Object.keys(files).find((f) => /\.stl$/i.test(f)) || Object.keys(files).find((f) => /\.(glb|obj|3mf)$/i.test(f));
   if (!pick) return name;
   const out = name.replace(/\.zip$/, '.' + pick.split('.').pop().toLowerCase());
@@ -164,7 +177,7 @@ app.post('/api/models/upload', uploadMesh.single('mesh'), wrap(async (req, res) 
   const base = `upload-${Date.now()}-${newId(4)}`;
   let name;
   if (ext === 'zip') {
-    const files = unzipSync(new Uint8Array(req.file.buffer));
+    const files = unzipMeshes(new Uint8Array(req.file.buffer));
     const names = Object.keys(files).filter((f) => !/(^|\/)(__MACOSX|\.)/.test(f));
     const pick = ['stl', 'glb', '3mf', 'obj', 'fbx'].map((x) => names.find((f) => f.toLowerCase().endsWith('.' + x))).find(Boolean);
     if (!pick) throw Object.assign(new Error('The ZIP has no STL, GLB, OBJ, FBX or 3MF inside'), { status: 400 });
@@ -195,7 +208,7 @@ app.post('/api/tiles', upload.fields([{ name: 'photo', maxCount: 1 }, { name: 'e
   let id = newId();
   while (readTile(id)) id = newId();
   const t = { id, createdAt: new Date().toISOString(), taps: { total: 0, byLang: {} }, prints: [], audio: {} };
-  for (const k of EDITABLE) if (k in body) t[k] = body[k];
+  applyEdits(t, body);
   if (req.file && IMG_TYPES[req.file.mimetype]) {
     const name = `${id}.${IMG_TYPES[req.file.mimetype]}`;
     fs.writeFileSync(dir('uploads', name), req.file.buffer);
@@ -228,7 +241,7 @@ app.post('/api/tiles/:id/photos', upload.fields([{ name: 'photo', maxCount: 1 },
 app.put('/api/tiles/:id', wrap(async (req, res) => {
   const t = readTile(req.params.id);
   if (!t) return res.status(404).json({ error: 'Tile not found' });
-  for (const k of EDITABLE) if (k in req.body) t[k] = req.body[k];
+  applyEdits(t, req.body || {});
   res.json(writeTile(t));
 }));
 
@@ -297,7 +310,8 @@ app.post('/api/tiles/:id/prints', upload.single('file'), wrap(async (req, res) =
   const t = readTile(req.params.id);
   if (!t) return res.status(404).json({ error: 'Not found' });
   if (!req.file) throw Object.assign(new Error('No file'), { status: 400 });
-  const ext = (req.file.originalname.split('.').pop() || 'stl').toLowerCase().replace(/[^a-z0-9]/g, '');
+  const ext0 = (req.file.originalname.split('.').pop() || '').toLowerCase();
+  const ext = ext0 === '3mf' ? '3mf' : 'stl'; // print files only
   const name = `${t.id}-${Date.now()}.${ext}`;
   fs.writeFileSync(dir('prints', name), req.file.buffer);
   let meta = {};
@@ -371,7 +385,11 @@ app.use('/vendor/three', express.static(nm('three'), { maxAge: '7d' }));
 app.use('/vendor/fflate', express.static(nm('fflate'), { maxAge: '7d' }));
 app.use('/fonts/fraunces', express.static(nm('@fontsource-variable/fraunces'), { maxAge: '30d' }));
 app.use('/fonts/atkinson', express.static(nm('@fontsource/atkinson-hyperlegible'), { maxAge: '30d' }));
-for (const sub of ['uploads', 'models', 'audio', 'prints']) app.use('/files/' + sub, express.static(dir(sub)));
+for (const sub of ['uploads', 'models', 'audio', 'prints']) {
+  app.use('/files/' + sub, express.static(dir(sub), {
+    setHeaders: (res) => { res.setHeader('X-Content-Type-Options', 'nosniff'); if (sub === 'prints') res.setHeader('Content-Disposition', 'attachment'); },
+  }));
+}
 app.get('/studio', (req, res) => res.set('Cache-Control', 'no-cache').sendFile(path.join(ROOT, 'public', 'studio.html')));
 app.get('/t/:id', (req, res) => res.sendFile(path.join(ROOT, 'public', 'tap.html')));
 app.use(express.static(path.join(ROOT, 'public'), { extensions: ['html'], setHeaders: (res) => res.setHeader('Cache-Control', 'no-cache') }));
