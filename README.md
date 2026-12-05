@@ -33,8 +33,8 @@ Our **Hi3D API balance is 0 credits**, so the "Make it with Hi3D" buttons in ste
 To get the real Hi3D result anyway, step 3 hands the job to the **Hi3D website** and brings the model back:
 
 1. Press **Relief on Hi3D** or **3D figure on Hi3D**. The right Hi3D panel opens in a new tab ([relief](https://www.hi3d.ai/workspace?panel=relief) or [generate 3D](https://www.hi3d.ai/workspace?panel=generate-3d)).
-2. SENTUH copies a description written for touch (the subject, "flat back, bold outlines, deep gaps", the AI's touch tips, and how many photos there are), saves the step 1 photos to Downloads, and shows them ready to drag into Hi3D.
-3. Paste, generate, download. In Chrome or Edge, choose the Downloads folder once: SENTUH watches it, imports the model the moment the download finishes, and moves on to **step 4**. In other browsers, drop the file on the card.
+2. SENTUH shows the step 1 photos ready to drag onto the Hi3D tab (or **Save photos** for Hi3D's Upload button), and lists the few Hi3D settings that matter for touch.
+3. Generate and download in Hi3D. In Chrome or Edge, choose the Downloads folder once: SENTUH watches it, imports the model the moment the download finishes, and moves on to **step 4**. In other browsers (Brave, Firefox, Safari), drop the file on the card or press **Upload 3D model**.
 
 A web page is not allowed to fill in another website's form or press its buttons, so the paste and the Generate click stay with the user. Everything around them is automatic.
 

@@ -748,31 +748,32 @@ function handoffTips(kind) {
       '<b>Geometry</b> is enough: the tile is printed in one colour, and it is the fastest.',
       'Pose <b>None</b>, and <b>Private</b> if the photo is of a person.'];
 }
+// Hi3D opens in an ordinary tab. A small popup window crashes in some browsers (Brave) and can stop Hi3D's own Download button.
 function openHi3d(kind) {
-  const sw = screen.availWidth || 1440, sh = screen.availHeight || 900;
-  const w = Math.round(sw / 2), left = (screen.availLeft || 0) + sw - w;
-  return window.open(HI3D_PANEL[kind], 'hi3d', `popup=yes,width=${w},height=${sh},left=${left},top=${screen.availTop || 0}`);
+  return window.open(HI3D_PANEL[kind], 'hi3d');
 }
-function startHandoff(kind) {
-  if (!state.photos.length) { toast('Add a photo in step 1 first. Hi3D makes the model from it.', 'err'); go('photo'); return; }
-  // Hi3D opens in its own window on the right half of the screen, so the photo can be dragged across.
-  // (It must open during the click, or the browser blocks it.)
-  const win = openHi3d(kind);
-  handoff.kind = kind; handoff.since = Date.now(); handoff.sizes.clear();
-  $('#handoff-open').href = HI3D_PANEL[kind];
-  $('#handoff-photos').innerHTML = state.photos.map((p, i) =>
-    `<img src="${esc(p.url)}" alt="Photo ${i + 1}" draggable="true" data-i="${i}" title="Drag me into the Hi3D window">`).join('');
-  $('#handoff-photos-note').textContent = state.photos.length > 1 ? 'The first photo is the main one. A copy of each is also in your Downloads folder, for Hi3D\u2019s Upload button.' : 'A copy is also in your Downloads folder, for Hi3D\u2019s Upload button.';
-  $('#handoff-tips').innerHTML = handoffTips(kind).map((t) => `<li>${t}</li>`).join('');
-  $('#handoff').hidden = false;
-  $('#hi3d-web').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  toast(win ? 'Hi3D is open beside this window. Drag the photo into it.' : 'Your browser blocked the Hi3D window. Press <b>Open Hi3D again</b>.');
-  // a copy of each photo in Downloads, for Hi3D's own Upload button
+// Saves the photos to Downloads, only when asked (for Hi3D's Upload button)
+function savePhotos() {
   state.photos.forEach((p, i) => {
     const a = document.createElement('a');
     a.href = p.url; a.download = `${slug(state.words.subject || 'sentuh')}-${i + 1}.${(p.blob?.type || 'image/jpeg').split('/')[1].replace('jpeg', 'jpg')}`;
     document.body.appendChild(a); a.click(); a.remove();
   });
+  toast(state.photos.length > 1 ? 'The photos are in your Downloads folder.' : 'The photo is in your Downloads folder.');
+}
+function startHandoff(kind) {
+  if (!state.photos.length) { toast('Add a photo in step 1 first. Hi3D makes the model from it.', 'err'); go('photo'); return; }
+  // (Hi3D must open during the click, or the browser blocks it.)
+  const win = openHi3d(kind);
+  handoff.kind = kind; handoff.since = Date.now(); handoff.sizes.clear();
+  $('#handoff-open').href = HI3D_PANEL[kind];
+  $('#handoff-photos').innerHTML = state.photos.map((p, i) =>
+    `<img src="${esc(p.url)}" alt="Photo ${i + 1}" draggable="true" data-i="${i}" title="Drag me onto the Hi3D tab">`).join('');
+  $('#handoff-photos-note').textContent = state.photos.length > 1 ? 'The first photo is the main one.' : '';
+  $('#handoff-tips').innerHTML = handoffTips(kind).map((t) => `<li>${t}</li>`).join('');
+  $('#handoff').hidden = false;
+  $('#hi3d-web').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  toast(win ? 'Hi3D is open in a new tab. Drag the photo onto that tab, or press <b>Save photos</b> and use Hi3D’s Upload button.' : 'Your browser blocked the Hi3D tab. Press <b>Open Hi3D again</b>.');
   renderWatch();
   if (handoff.dir) startWatch(); else restoreDir();
 }
@@ -841,6 +842,7 @@ async function checkDownloads() {
 }
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-handoff]'); if (b) startHandoff(b.dataset.handoff); });
 $('#handoff-close').addEventListener('click', closeHandoff);
+$('#handoff-save').addEventListener('click', savePhotos);
 $('#handoff-open').addEventListener('click', (e) => { e.preventDefault(); openHi3d(handoff.kind || 'relief'); });
 $('#handoff-photos').addEventListener('dragstart', (e) => {
   const img = e.target.closest('img'); if (!img) return;
