@@ -740,35 +740,35 @@ $('#mesh-file').addEventListener('change', (e) => { uploadMesh(e.target.files?.[
    them to Downloads), then watches the Downloads folder (Chrome/Edge) and brings the finished model straight back. */
 const HI3D_PANEL = { relief: 'https://www.hi3d.ai/workspace?panel=relief', figure: 'https://www.hi3d.ai/workspace?panel=generate-3d' };
 const handoff = { kind: null, since: 0, dir: null, timer: null, sizes: new Map(), busy: false, dragging: false };
-function handoffPrompt(kind) {
-  const w = state.words;
-  const subj = (w.subject || w.title?.en || 'the object in the photo').trim();
+// Hi3D's web pages take only images (no text prompt), so SENTUH tells the user the few settings that matter for touch.
+function handoffTips(kind) {
   const n = state.photos.length;
-  const text = kind === 'relief'
-    ? `A tactile bas-relief of ${subj}, to be 3D printed on a small tile and explored by touch by blind readers. Flat back. The subject stands out clearly from the background with bold, simple outlines and deep gaps between its parts. No text, no frame, no background clutter.`
-    : `One solid 3D model of ${subj}, to be 3D printed and held by blind learners. A single piece that stands on a flat, stable bottom, with thick parts and no thin fragile bits. No background, no text.`;
-  const many = n > 1 ? ` The ${n} photos show the same ${subj} from different sides; the first one is the main view.` : '';
-  const tip = w.touch_tips ? ` Make this easy to feel: ${w.touch_tips}` : '';
-  return text + many + tip;
+  return kind === 'relief'
+    ? ['Leave <b>Remove Background</b> on, so only the subject is raised.', 'Choose <b>Private</b> if the photo is of a person or a school object.']
+    : [n > 1 ? `Turn on <b>Multi-view</b> and drag in all ${n} photos (front first).` : 'Keep <b>Multi-view</b> off: one photo is fine.',
+      '<b>Geometry</b> is enough: the tile is printed in one colour, and it is the fastest.',
+      'Pose <b>None</b>, and <b>Private</b> if the photo is of a person.'];
 }
-async function copyText(t) {
-  try { await navigator.clipboard.writeText(t); return true; } catch {}
-  const ta = $('#handoff-prompt'); ta.focus(); ta.select();
-  try { return document.execCommand('copy'); } catch { return false; }
+function openHi3d(kind) {
+  const sw = screen.availWidth || 1440, sh = screen.availHeight || 900;
+  const w = Math.round(sw / 2), left = (screen.availLeft || 0) + sw - w;
+  return window.open(HI3D_PANEL[kind], 'hi3d', `popup=yes,width=${w},height=${sh},left=${left},top=${screen.availTop || 0}`);
 }
 function startHandoff(kind) {
   if (!state.photos.length) { toast('Add a photo in step 1 first. Hi3D makes the model from it.', 'err'); go('photo'); return; }
-  // open the tab straight away, while the click still counts (otherwise the browser blocks it)
-  window.open(HI3D_PANEL[kind], 'hi3d');
+  // Hi3D opens in its own window on the right half of the screen, so the photo can be dragged across.
+  // (It must open during the click, or the browser blocks it.)
+  const win = openHi3d(kind);
   handoff.kind = kind; handoff.since = Date.now(); handoff.sizes.clear();
-  const prompt = handoffPrompt(kind);
-  $('#handoff-prompt').value = prompt;
   $('#handoff-open').href = HI3D_PANEL[kind];
   $('#handoff-photos').innerHTML = state.photos.map((p, i) =>
-    `<img src="${esc(p.url)}" alt="Photo ${i + 1}" draggable="true" data-i="${i}" title="Drag me into Hi3D">`).join('');
+    `<img src="${esc(p.url)}" alt="Photo ${i + 1}" draggable="true" data-i="${i}" title="Drag me into the Hi3D window">`).join('');
+  $('#handoff-photos-note').textContent = state.photos.length > 1 ? 'The first photo is the main one. A copy of each is also in your Downloads folder, for Hi3D\u2019s Upload button.' : 'A copy is also in your Downloads folder, for Hi3D\u2019s Upload button.';
+  $('#handoff-tips').innerHTML = handoffTips(kind).map((t) => `<li>${t}</li>`).join('');
   $('#handoff').hidden = false;
-  copyText(prompt).then((ok) => toast(ok ? 'Hi3D is open. The description is copied: paste it there, then drag the photos in.' : 'Hi3D is open. Copy the description below and drag the photos in.'));
-  // a copy of each photo in Downloads, for Hi3D's own "choose file" button
+  $('#hi3d-web').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  toast(win ? 'Hi3D is open beside this window. Drag the photo into it.' : 'Your browser blocked the Hi3D window. Press <b>Open Hi3D again</b>.');
+  // a copy of each photo in Downloads, for Hi3D's own Upload button
   state.photos.forEach((p, i) => {
     const a = document.createElement('a');
     a.href = p.url; a.download = `${slug(state.words.subject || 'sentuh')}-${i + 1}.${(p.blob?.type || 'image/jpeg').split('/')[1].replace('jpeg', 'jpg')}`;
@@ -841,8 +841,8 @@ async function checkDownloads() {
   finally { handoff.busy = false; }
 }
 document.addEventListener('click', (e) => { const b = e.target.closest('[data-handoff]'); if (b) startHandoff(b.dataset.handoff); });
-$('#handoff-copy').addEventListener('click', () => copyText($('#handoff-prompt').value).then((ok) => ok && toast('Description copied.')));
 $('#handoff-close').addEventListener('click', closeHandoff);
+$('#handoff-open').addEventListener('click', (e) => { e.preventDefault(); openHi3d(handoff.kind || 'relief'); });
 $('#handoff-photos').addEventListener('dragstart', (e) => {
   const img = e.target.closest('img'); if (!img) return;
   handoff.dragging = true;
@@ -1107,7 +1107,7 @@ async function saveTile({ quiet = false } = {}) {
   state.audio = t.audio || {};
   state.voice = t.voice || {};
   state.dirty = false;
-  store.set('current', state.id);
+  setCurrent(state.id);
   renderTap();
   if (!quiet) toast('Tile saved to the library.');
   return t;
@@ -1202,7 +1202,7 @@ lib.addEventListener('click', async (e) => {
   const d = e.target.closest('[data-del]');
   if (d && confirm('Remove this tile from the library? (It is kept in data/tiles/_deleted)')) {
     await api('/api/tiles/' + d.dataset.del, { method: 'DELETE' });
-    if (state.id === d.dataset.del) { state.id = null; store.set('current', null); }
+    if (state.id === d.dataset.del) { state.id = null; setCurrent(null); }
     openLibrary();
   }
 });
@@ -1212,7 +1212,7 @@ async function loadTile(id, { silent = false } = {}) {
   try {
     const t = await api('/api/tiles/' + id);
     state.id = t.id;
-    store.set('current', t.id);
+    setCurrent(t.id);
     const w = blankWords();
     Object.assign(w, {
       subject: t.subject || '', category: t.category || '', touch_tips: t.touch_tips || '',
@@ -1260,16 +1260,21 @@ async function loadTile(id, { silent = false } = {}) {
     renderLang(); renderTabsTicks(); renderBraillePreview(); renderTap();
     scheduleBuild();
     state.dirty = false;
-    if (!silent) { go('print'); toast(`Opened <b>${esc(t.title?.en || t.subject || 'tile')}</b>.`); }
+    if (!silent) { go('tile'); toast(`Opened <b>${esc(t.title?.en || t.subject || 'tile')}</b>.`); }
   } catch (e) {
     if (!silent) toast(esc(e.message), 'err');
-    store.set('current', null);
+    setCurrent(null);
   }
 }
 
+function setCurrent(id) {
+  const u = new URL(location.href);
+  if (id) u.searchParams.set('tile', id); else u.searchParams.delete('tile');
+  history.replaceState(null, '', u.pathname + u.search + u.hash);
+}
 $('#btn-new').addEventListener('click', () => {
   if (state.dirty && !confirm('Start a new tile? Unsaved changes on this one will be lost.')) return;
-  store.set('current', null); store.set('job', null);
+  setCurrent(null); store.set('job', null);
   location.href = '/studio';
 });
 addEventListener('beforeunload', (e) => { if (state.dirty && state.photo && !state.id) { e.preventDefault(); e.returnValue = ''; } });
@@ -1278,9 +1283,11 @@ addEventListener('beforeunload', (e) => { if (state.dirty && state.photo && !sta
 syncTileInputs();
 $('#o-sens').textContent = '50%'; $('#o-detail').textContent = '35%';
 await loadStatus();
-const cur = store.get('current', null);
+// A new visit starts clean at step 1. Only a link with ?tile=… (set when a tile is saved or opened) reopens one.
+localStorage.removeItem('sentuh.current');
+const cur = new URLSearchParams(location.search).get('tile');
 if (cur) await loadTile(cur, { silent: true });
-if (cur && state.id) go('print', { scroll: false }); else go('photo', { scroll: false });
+go(cur && state.id ? 'tile' : 'photo', { scroll: false });
 const pending = store.get('job', null);
 if (pending && Date.now() - pending.started < 3600_000) { job = pending; showJob('Checking on Hi3D', 50); poll(); }
 if (location.hash === '#library') openLibrary();

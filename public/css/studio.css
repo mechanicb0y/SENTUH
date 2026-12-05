@@ -349,7 +349,8 @@ input[type="range"] { width: 100%; accent-color: var(--jade); height: 22px; }
 .handoff-photos { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
 .handoff-photos img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; border: 1.5px solid var(--line-2); cursor: grab; background: var(--card); }
 .handoff-photos img:active { cursor: grabbing; }
-#handoff-prompt { display: block; width: 100%; margin: 6px 0; font: inherit; font-size: .9em; padding: 8px 10px; border-radius: 10px; border: 1.5px solid var(--line-2); background: var(--card); color: inherit; resize: vertical; }
+/* old prompt box */
+#handoff-prompt-unused { display: block; width: 100%; margin: 6px 0; font: inherit; font-size: .9em; padding: 8px 10px; border-radius: 10px; border: 1.5px solid var(--line-2); background: var(--card); color: inherit; resize: vertical; }
 .handoff-watch { display: flex; gap: 8px 12px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
 .handoff-watch.on #handoff-status { color: var(--jade); font-weight: 600; }
 .handoff-foot { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; }
@@ -362,3 +363,6 @@ input[type="range"] { width: 100%; accent-color: var(--jade); height: 22px; }
 }
 .btn.busy { opacity: .6; pointer-events: none; }
 .pose-row { display: grid; gap: 6px; margin-top: 12px; } .pose-row[hidden] { display: none; } .pose-row .label-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; } .pose-note { margin: 0; }
+
+.handoff-tips { margin: 6px 0 0; padding-left: 18px; }
+.handoff-photos img { width: 88px; height: 88px; }

@@ -215,7 +215,7 @@
             <div class="hi3d-web" id="hi3d-web">
               <div class="hi3d-web-text">
                 <p class="hi3d-web-title">Make it on the Hi3D website</p>
-                <p class="small muted">Opens Hi3D with your photos and a description ready. When Hi3D finishes and you download the model, SENTUH brings it in and moves on to step 4.</p>
+                <p class="small muted">Opens Hi3D in a window beside this one with your photos ready to drag in. When you download the model, SENTUH brings it in and moves on to step 4.</p>
               </div>
               <div class="hi3d-web-actions">
                 <button type="button" class="btn primary" data-handoff="relief">Relief on Hi3D</button>
@@ -227,12 +227,12 @@
               </div>
               <div class="handoff" id="handoff" hidden>
                 <ol class="handoff-steps">
-                  <li><b>Drag these photos</b> into the Hi3D upload box (or use the saved copy in Downloads).
-                    <div class="handoff-photos" id="handoff-photos"></div></li>
-                  <li><b>Paste the description</b> into Hi3D's prompt box. It is already copied.
-                    <textarea id="handoff-prompt" rows="3" readonly></textarea>
-                    <button type="button" class="btn sm ghost" id="handoff-copy">Copy again</button></li>
-                  <li><b>Generate, then Download</b> the model (GLB or STL).
+                  <li><b>Drag the photo into the Hi3D window</b> next to this one. Hi3D takes it straight away.
+                    <div class="handoff-photos" id="handoff-photos"></div>
+                    <span class="small muted" id="handoff-photos-note"></span></li>
+                  <li><b>Pick these in Hi3D</b>, then press <b>Generate</b>:
+                    <ul class="handoff-tips" id="handoff-tips"></ul></li>
+                  <li><b>Download</b> the model (GLB or STL) when it is ready.
                     <span class="handoff-watch" id="handoff-watch">
                       <button type="button" class="btn sm" id="handoff-folder">Bring it back by itself: choose my Downloads folder</button>
                       <span class="small muted" id="handoff-status"></span>
