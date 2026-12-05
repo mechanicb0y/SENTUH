@@ -101,8 +101,8 @@ async function loadStatus() {
     const s = await api('/api/status');
     state.status = s;
     const h = $('#st-hi3d');
-    if (!s.hi3d.configured) { h.className = 'chip err'; h.innerHTML = '<span class="dot"></span>Hi3D keys missing'; }
-    else if (!s.hi3d.ok) { h.className = 'chip warn'; h.innerHTML = '<span class="dot"></span>Hi3D offline'; h.title = s.hi3d.error || ''; }
+    // Without API keys or credits the Hi3D website is the way in (step 3 opens it), so say that instead of an error
+    if (!s.hi3d.configured || !s.hi3d.ok) { h.className = 'chip warn'; h.innerHTML = '<span class="dot"></span>Hi3D · website'; h.title = 'Models are made on the Hi3D website in step 3'; }
     else { h.className = 'chip ' + (s.hi3d.balance > 0 ? 'ok' : 'warn'); h.innerHTML = `<span class="dot"></span>Hi3D · <span class="num">${s.hi3d.balance}</span> credits`; }
     const a = $('#st-ai');
     if (s.ai) { a.className = 'chip ok'; a.innerHTML = `<span class="dot"></span>AI · ${esc(s.ai.provider)}`; a.title = (s.ai.chain || [s.ai]).map((x) => x.provider + " · " + x.model).join("  →  "); }
@@ -465,8 +465,7 @@ function renderCreditLine() {
   $('#btn-generate').classList.toggle('primary', !blocked);
   $('#btn-upload-alt').classList.toggle('primary', blocked);
   if (!s) { el.textContent = ''; return; }
-  if (!s.configured) { el.className = 'credit-line small warn'; el.textContent = 'Hi3D keys are missing in .env. Make the model on the Hi3D website and upload it instead.'; return; }
-  if (!s.ok) { el.className = 'credit-line small warn'; el.textContent = 'Cannot reach the Hi3D API right now. Upload a model from the Hi3D website, or use the quick relief.'; return; }
+  if (!s.configured || !s.ok) { el.className = 'credit-line small warn'; el.textContent = 'The Hi3D API is not available here. Make the model on the Hi3D website and upload it, or use the quick relief.'; return; }
   if (s.balance < need) {
     el.className = 'credit-line small warn';
     el.innerHTML = `Hi3D API balance is <b class="num">${s.balance}</b> credits (this needs ${need}). Make the model on the Hi3D website instead, download it, and press <b>Upload model from Hi3D website</b>.`;
