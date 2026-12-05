@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Studio · SENTUH</title>
+  <meta name="theme-color" content="#f3eee5">
+  <link rel="icon" href="/img/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/studio.css">
+  <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/","fflate":"/vendor/fflate/esm/browser.js"}}</script>
+</head>
+<body class="studio-body">
+  <div class="pinfield" id="pins" aria-hidden="true"></div>
+
+  <div class="page app">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="SENTUH home">
+        <svg class="mark" viewBox="0 0 24 34" aria-hidden="true"><circle cx="6" cy="6" r="3.4" class="off"/><circle cx="18" cy="6" r="3.4"/><circle cx="6" cy="17" r="3.4"/><circle cx="18" cy="17" r="3.4" class="off"/><circle cx="6" cy="28" r="3.4"/><circle cx="18" cy="28" r="3.4" class="off"/></svg>
+        <span>sentuh</span><em>Studio</em>
+      </a>
+      <div class="status" id="status" aria-live="polite">
+        <span class="chip" id="st-hi3d"><span class="dot"></span>Hi3D</span>
+        <span class="chip" id="st-ai"><span class="dot"></span>AI designer</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn sm" id="btn-library" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="4" width="7" height="7" rx="1.5"/><rect x="3" y="15" width="7" height="5" rx="1.5"/><rect x="14" y="15" width="7" height="5" rx="1.5"/></svg>
+          <span>Library</span>
+        </button>
+        <button class="btn sm ghost" id="btn-new" type="button" title="Start a new tile">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span>New</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- 3D viewport -->
+      <section class="viewport" aria-label="Tile preview">
+        <div class="vp-canvas" id="vp"></div>
+        <div class="vp-empty" id="vp-empty">
+          <div class="vp-photo" id="vp-photo" hidden><img alt="" id="vp-photo-img"></div>
+          <div class="vp-hint" id="vp-hint">
+            <p class="serif">Your tile appears here.</p>
+            <p class="muted">Start with a photo of one clear subject.</p>
+          </div>
+        </div>
+        <div class="vp-top">
+          <div class="dims num" id="vp-dims" hidden></div>
+          <div class="seg seg-sm" role="group" aria-label="Camera">
+            <button type="button" data-view="angle" aria-pressed="true">3/4</button>
+            <button type="button" data-view="top">Top</button>
+            <button type="button" data-view="front">Side</button>
+          </div>
+        </div>
+        <div class="vp-bottom">
+          <div class="swatches" role="radiogroup" aria-label="Filament colour" id="swatches"></div>
+          <label class="tog"><input type="checkbox" id="vp-bed" checked><span>Bed</span></label>
+        </div>
+      </section>
+
+      <!-- Steps panel -->
+      <section class="panel">
+        <nav class="steps" aria-label="Steps" id="steps">
+          <button type="button" data-go="photo" aria-current="step"><span class="n">1</span><span class="l">Photo</span></button>
+          <button type="button" data-go="words"><span class="n">2</span><span class="l">Words</span></button>
+          <button type="button" data-go="shape"><span class="n">3</span><span class="l">Shape</span></button>
+          <button type="button" data-go="tile"><span class="n">4</span><span class="l">Tile</span></button>
+          <button type="button" data-go="print"><span class="n">5</span><span class="l">Print &amp; tap</span></button>
+        </nav>
+
+        <div class="panel-body" id="panel-body">
+
+          <!-- 1. PHOTO -->
+          <div class="step" data-step="photo">
+            <header class="step-head">
+              <h2>Start with photos</h2>
+              <p class="muted">One subject, plain background, filling most of the frame. Add as many views as you like: the AI reads them all, and the main photo shapes the relief.</p>
+            </header>
+            <label class="drop" id="drop" for="file">
+              <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" multiple hidden>
+              <div class="drop-inner" id="drop-empty">
+                <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="11" width="36" height="27" rx="4"/><path d="M17 11l3-4h8l3 4"/><circle cx="24" cy="24.5" r="7"/></svg>
+                <p><b>Drop photos here</b> or click to choose</p>
+                <p class="muted small">One or many. PNG, JPG or WEBP, up to 25 MB each</p>
+              </div>
+              <img class="drop-img" id="drop-img" alt="Main photo" hidden>
+              <span class="drop-badge" id="drop-badge" hidden>Main photo</span>
+            </label>
+            <div class="thumbs" id="thumbs" hidden>
+              <div class="thumb-list" id="thumb-list" role="list"></div>
+              <p class="muted small" id="thumbs-note"></p>
+            </div>
+            <div class="row gap wrap">
+              <label class="btn" for="cam">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M8.5 6l1.5-2.5h4L15.5 6"/><circle cx="12" cy="12.5" r="3.5"/></svg>
+                Take photo
+              </label>
+              <input type="file" id="cam" accept="image/*" capture="environment" hidden>
+              <label class="btn" for="file" id="btn-add-photos" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+                Add more photos
+              </label>
+              <span class="muted small or">or try a sample</span>
+              <button type="button" class="sample" data-sample="/img/bunga-raya.svg" data-name="bunga raya"><img src="/img/bunga-raya.svg" alt=""><span>Bunga raya</span></button>
+              <button type="button" class="sample" data-sample="/img/penyu.svg" data-name="penyu"><img src="/img/penyu.svg" alt=""><span>Penyu</span></button>
+            </div>
+            <footer class="step-foot">
+              <span></span>
+              <button class="btn primary" type="button" data-next="words" id="photo-next" disabled>Continue to words</button>
+            </footer>
+          </div>
+
+          <!-- 2. WORDS -->
+          <div class="step" data-step="words" hidden>
+            <header class="step-head">
+              <h2>What will they hear?</h2>
+              <p class="muted">The AI designer drafts everything. You check it, because a teacher approves every tile before it is printed.</p>
+            </header>
+
+            <div class="ai-bar" id="ai-bar">
+              <div class="ai-text">
+                <b id="ai-title">AI designer</b>
+                <span class="muted small" id="ai-sub">Names the subject and writes the Braille title, touch tour and facts in four languages.</span>
+              </div>
+              <button class="btn clay" type="button" id="btn-ai">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></svg>
+                <span>Write it for me</span>
+              </button>
+            </div>
+
+            <div class="field">
+              <label for="subject">Subject</label>
+              <input id="subject" type="text" placeholder="e.g. Hibiscus flower" autocomplete="off">
+              <p class="hint" id="touch-tips" hidden></p>
+            </div>
+
+            <div class="field">
+              <div class="label-row">
+                <label for="braille-text">Braille title</label>
+                <div class="seg seg-sm" role="group" aria-label="Braille language" id="braille-lang">
+                  <button type="button" data-v="ms" aria-pressed="true">BM</button>
+                  <button type="button" data-v="en">EN</button>
+                </div>
+              </div>
+              <input id="braille-text" type="text" maxlength="40" autocomplete="off" placeholder="e.g. bunga raya">
+              <div class="brl-preview">
+                <span class="brl" id="brl-uni" aria-hidden="true"></span>
+                <span class="cells num" id="brl-count"></span>
+              </div>
+              <div class="cellbar" id="cellbar" aria-hidden="true"></div>
+              <p class="hint" id="brl-warn" hidden></p>
+            </div>
+
+            <div class="lang-tabs" role="tablist" aria-label="Language" id="lang-tabs">
+              <button role="tab" type="button" data-lang="ms" aria-selected="true">Bahasa Melayu</button>
+              <button role="tab" type="button" data-lang="en">English</button>
+              <button role="tab" type="button" data-lang="zh">中文</button>
+              <button role="tab" type="button" data-lang="ta">தமிழ்</button>
+            </div>
+            <div class="lang-pane" id="lang-pane">
+              <div class="field">
+                <label for="w-title">Title</label>
+                <input id="w-title" type="text" autocomplete="off">
+              </div>
+              <div class="field">
+                <div class="label-row">
+                  <label for="w-tour">Guided touch tour</label>
+                  <span class="counter num" id="tour-count"></span>
+                </div>
+                <textarea id="w-tour" rows="6" placeholder="Start at the top left of the tile. Feel the round outline…"></textarea>
+                <div class="row gap wrap tour-actions">
+                  <button class="btn sm" type="button" id="btn-listen">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>
+                    <span>Listen</span>
+                  </button>
+                  <button class="btn sm" type="button" id="btn-record">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+                    <span>Record my voice</span>
+                  </button>
+                  <span class="rec-state small" id="rec-state"></span>
+                </div>
+              </div>
+              <fieldset class="field facts">
+                <legend>Three short facts</legend>
+                <input type="text" class="fact" data-i="0" autocomplete="off" placeholder="Fact 1">
+                <input type="text" class="fact" data-i="1" autocomplete="off" placeholder="Fact 2">
+                <input type="text" class="fact" data-i="2" autocomplete="off" placeholder="Fact 3">
+              </fieldset>
+            </div>
+
+            <div class="approve" id="approve">
+              <label class="check">
+                <input type="checkbox" id="approved">
+                <span>I have read all four languages and the facts are correct.</span>
+              </label>
+              <input type="text" id="approved-by" placeholder="Teacher's name" autocomplete="name">
+            </div>
+
+            <footer class="step-foot">
+              <button class="btn ghost" type="button" data-next="photo">Back</button>
+              <button class="btn primary" type="button" data-next="shape">Continue to shape</button>
+            </footer>
+          </div>
+
+          <!-- 3. SHAPE -->
+          <div class="step" data-step="shape" hidden>
+            <header class="step-head">
+              <h2>Make it touchable</h2>
+              <p class="muted">Choose how the photo becomes a shape. A relief is easiest to read with fingers.</p>
+            </header>
+
+            <input type="file" id="mesh-file" accept=".stl,.glb,.gltf,.obj,.fbx,.3mf,.zip" hidden>
+            <div class="hi3d-web" id="hi3d-web">
+              <div class="hi3d-web-text">
+                <p class="hi3d-web-title">Made the model on the Hi3D website?</p>
+                <p class="small muted">Download it there (STL, GLB, OBJ, FBX or the ZIP) and drop it here. It is placed and scaled onto the tile for you.</p>
+              </div>
+              <div class="hi3d-web-actions">
+                <label class="btn primary" for="mesh-file" id="btn-upload-model">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg>
+                  Upload 3D model
+                </label>
+                <a class="btn ghost" href="https://www.hi3d.ai" target="_blank" rel="noopener">Open Hi3D</a>
+              </div>
+            </div>
+
+            <div class="options" role="radiogroup" aria-label="Model source" id="sources">
+              <label class="opt">
+                <input type="radio" name="src" value="relief" checked>
+                <span class="opt-body">
+                  <span class="opt-title">Hi3D relief <span class="chip jade">Recommended</span></span>
+                  <span class="opt-desc">A raised picture with a flat back, made by Hi3D from your photo. Best for small hands.</span>
+                  <span class="opt-meta num">10 credits · about 1 to 2 min</span>
+                </span>
+              </label>
+              <label class="opt">
+                <input type="radio" name="src" value="figure">
+                <span class="opt-body">
+                  <span class="opt-title">Hi3D 3D figure</span>
+                  <span class="opt-desc">A full 3D model with Hi3D v3.0. Great for animals and objects you hold all around.</span>
+                  <span class="opt-meta num">30 credits · about 2 to 4 min</span>
+                </span>
+              </label>
+              <label class="opt">
+                <input type="radio" name="src" value="local">
+                <span class="opt-body">
+                  <span class="opt-title">Quick relief, on this laptop</span>
+                  <span class="opt-desc">Instant, free and works offline. A reliable backup when the network is slow.</span>
+                  <span class="opt-meta">No credits · instant</span>
+                </span>
+              </label>
+              <label class="opt">
+                <input type="radio" name="src" value="upload">
+                <span class="opt-body">
+                  <span class="opt-title">Upload a 3D model</span>
+                  <span class="opt-desc">A model you made on the Hi3D website or in Hi3D Agent, or from anywhere else.</span>
+                  <span class="opt-meta">STL · GLB · OBJ · FBX · 3MF · ZIP</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="src-panel" data-src="relief figure">
+              <div class="credit-line small" id="credit-line"></div>
+              <div class="row gap wrap">
+                <button class="btn primary" type="button" id="btn-generate">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l8.5 4.9v9.8L12 22.6l-8.5-4.9V7.9z"/><path d="M3.5 7.9L12 12.8l8.5-4.9M12 12.8v9.8"/></svg>
+                  <span>Generate with Hi3D</span>
+                </button>
+                <label class="btn" for="mesh-file" id="btn-upload-alt">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg>
+                  Upload model from Hi3D website
+                </label>
+              </div>
+              <div class="job" id="job" hidden>
+                <div class="job-row">
+                  <span class="job-state" id="job-state">Sending photo</span>
+                  <span class="num muted" id="job-time">0:00</span>
+                </div>
+                <div class="job-bar"><i id="job-bar"></i></div>
+                <p class="small muted" id="job-note">Hi3D is building your model. You can keep editing the words meanwhile.</p>
+              </div>
+            </div>
+
+            <div class="src-panel" data-src="local" hidden>
+              <div class="local-grid">
+                <img id="mask-preview" alt="Height map preview" class="mask">
+                <div class="sliders">
+                  <label class="slider"><span>Find subject <output id="o-sens" class="num"></output></span><input type="range" id="l-sens" min="0" max="1" step="0.05" value="0.5"></label>
+                  <label class="slider"><span>Surface detail <output id="o-detail" class="num"></output></span><input type="range" id="l-detail" min="0" max="1" step="0.05" value="0.35"></label>
+                  <label class="check small"><input type="checkbox" id="l-bg"><span>Keep the whole picture (no cut-out)</span></label>
+                </div>
+              </div>
+              <button class="btn primary" type="button" id="btn-local">Make quick relief</button>
+            </div>
+
+            <div class="src-panel" data-src="upload" hidden>
+              <label class="drop drop-sm" for="mesh-file" id="mesh-drop">
+                <div class="drop-inner"><p><b>Drop the 3D model here</b> or click to choose</p><p class="muted small">STL, GLB, OBJ, FBX, 3MF or the ZIP from Hi3D, up to 300 MB.</p></div>
+              </label>
+              <ol class="how small muted">
+                <li>On <a href="https://www.hi3d.ai" target="_blank" rel="noopener">hi3d.ai</a>, make the model from the same photo.</li>
+                <li>Press Download and pick STL (or GLB / OBJ).</li>
+                <li>Drop the file above. You can then size and turn it in the next step.</li>
+              </ol>
+            </div>
+
+            <div class="models" id="models" hidden>
+              <p class="label">Models for this tile</p>
+              <div class="model-list" id="model-list"></div>
+              <div class="pose-row" hidden>
+                <div class="label-row"><span class="small"><b>Pose</b></span>
+                  <div class="seg seg-sm pose-seg" role="group" aria-label="Pose">
+                    <button type="button" data-v="stand">Standing</button>
+                    <button type="button" data-v="lie">Lying down</button>
+                  </div>
+                </div>
+                <p class="small muted pose-note"></p>
+              </div>
+            </div>
+
+            <footer class="step-foot">
+              <button class="btn ghost" type="button" data-next="words">Back</button>
+              <button class="btn primary" type="button" data-next="tile" id="shape-next">Continue to tile</button>
+            </footer>
+          </div>
+
+          <!-- 4. TILE -->
+          <div class="step" data-step="tile" hidden>
+            <header class="step-head">
+              <h2>Shape the tile</h2>
+              <p class="muted">Changes show in the preview straight away. Defaults follow tactile-graphics practice.</p>
+            </header>
+
+            <div class="group">
+              <p class="label">Tile size</p>
+              <div class="seg" role="group" id="size-seg">
+                <button type="button" data-w="80" data-d="60" aria-pressed="true">80 × 60</button>
+                <button type="button" data-w="100" data-d="70">100 × 70</button>
+                <button type="button" data-w="120" data-d="90">120 × 90</button>
+                <button type="button" data-w="0">Custom</button>
+              </div>
+              <div class="row gap custom-size" id="custom-size" hidden>
+                <label class="mini"><span>Width</span><input type="number" id="t-w" min="30" max="400" step="1" value="80"><em>mm</em></label>
+                <label class="mini"><span>Depth</span><input type="number" id="t-d" min="30" max="400" step="1" value="60"><em>mm</em></label>
+              </div>
+            </div>
+
+            <div class="group">
+              <p class="label">Subject</p>
+              <div class="pose-row" hidden>
+              <div class="label-row"><span class="small"><b>Pose</b></span>
+                <div class="seg seg-sm pose-seg" role="group" aria-label="Pose">
+                  <button type="button" data-v="stand">Standing</button>
+                  <button type="button" data-v="lie">Lying down</button>
+                </div>
+              </div>
+              <p class="small muted pose-note"></p>
+              </div>
+              <label class="slider"><span>Height <output id="o-mh" class="num"></output></span><input type="range" id="t-mh" min="1.5" max="40" step="0.5" value="5"></label>
+              <label class="slider"><span>Size on tile <output id="o-ms" class="num"></output></span><input type="range" id="t-ms" min="0.4" max="1" step="0.02" value="1"></label>
+              <div class="row gap wrap">
+                <button class="btn sm" type="button" id="rot-z">Turn 90°</button>
+                <button class="btn sm" type="button" id="rot-x">Tip forward</button>
+                <button class="btn sm" type="button" id="mirror">Mirror</button>
+              </div>
+            </div>
+
+            <div class="group">
+              <p class="label">Braille</p>
+              <div class="cell-meter" id="cell-meter"></div>
+              <p class="small muted" id="cell-meter-text"></p>
+              <div class="label-row"><span class="small">Dot height</span>
+                <div class="seg seg-sm" role="group" id="dot-seg">
+                  <button type="button" data-v="0.2">0.2</button>
+                  <button type="button" data-v="0.35">0.35</button>
+                  <button type="button" data-v="0.5" aria-pressed="true">0.5</button>
+                  <button type="button" data-v="0.65">0.65 mm</button>
+                </div>
+              </div>
+              <label class="check small"><input type="checkbox" id="t-caps"><span>Add capital signs (uses more cells)</span></label>
+            </div>
+
+            <div class="group">
+              <p class="label">Tap ring (NFC)</p>
+              <label class="check small"><input type="checkbox" id="t-ring" checked><span>Raised "tap here" ring</span></label>
+              <div class="row gap wrap ring-opts" id="ring-opts">
+                <label class="mini"><span>Tag</span>
+                  <select id="t-tag"><option value="22">22 mm</option><option value="25" selected>25 mm</option><option value="30">30 mm</option></select>
+                </label>
+                <label class="check small"><input type="checkbox" id="t-embed" checked><span>Seal the tag inside (pause print)</span></label>
+              </div>
+            </div>
+
+            <div class="group">
+              <p class="label">Base</p>
+              <div class="label-row"><span class="small">Thickness</span>
+                <div class="seg seg-sm" role="group" id="thick-seg">
+                  <button type="button" data-v="2.4">2.4</button>
+                  <button type="button" data-v="3" aria-pressed="true">3</button>
+                  <button type="button" data-v="4">4 mm</button>
+                </div>
+              </div>
+              <label class="check small"><input type="checkbox" id="t-cut" checked><span>Clipped corner shows which way is up</span></label>
+              <label class="check small"><input type="checkbox" id="t-div" checked><span>Ridge between picture and Braille</span></label>
+            </div>
+
+            <footer class="step-foot">
+              <button class="btn ghost" type="button" data-next="shape">Back</button>
+              <button class="btn primary" type="button" data-next="print">Continue to print</button>
+            </footer>
+          </div>
+
+          <!-- 5. PRINT & TAP -->
+          <div class="step" data-step="print" hidden>
+            <header class="step-head">
+              <h2>Print it, then make it talk</h2>
+              <p class="muted">Numbers are measured from the actual 3D geometry. Calibrate once against your slicer and they stay accurate.</p>
+            </header>
+
+            <div class="row gap wrap print-setup">
+              <label class="mini grow"><span>Printer</span><select id="p-printer"></select></label>
+              <label class="mini"><span>Layer</span>
+                <select id="p-layer"><option value="0.2" selected>0.20 mm</option><option value="0.16">0.16 mm</option><option value="0.12">0.12 mm</option></select>
+              </label>
+              <label class="mini"><span>Infill</span>
+                <select id="p-infill"><option value="0.1">10%</option><option value="0.15" selected>15%</option><option value="0.2">20%</option><option value="1">100%</option></select>
+              </label>
+              <label class="mini"><span>RM / kg</span><input type="number" id="p-price" min="10" max="400" step="1" value="45"></label>
+            </div>
+
+            <div class="row gap wrap" id="custom-bed" hidden>
+              <label class="mini"><span>Bed X</span><input type="number" id="b-x" min="50" max="1000" value="220"><em>mm</em></label>
+              <label class="mini"><span>Bed Y</span><input type="number" id="b-y" min="50" max="1000" value="220"><em>mm</em></label>
+              <label class="mini"><span>Max Z</span><input type="number" id="b-z" min="20" max="1000" value="250"><em>mm</em></label>
+              <label class="mini"><span>Speed</span><select id="b-speed"><option value="3.2">Classic</option><option value="6.5" selected>Fast (CoreXY / bed-slinger)</option><option value="9">Very fast</option></select></label>
+            </div>
+
+            <div class="meter" id="meter">
+              <div><span class="k">Filament</span><span class="v num" id="m-g">-</span><span class="s num" id="m-len"></span></div>
+              <div><span class="k">Print time</span><span class="v num" id="m-time">-</span><span class="s num" id="m-layers"></span></div>
+              <div><span class="k">Cost per tile</span><span class="v num" id="m-cost">-</span><span class="s num" id="m-cost-s"></span></div>
+              <div><span class="k">Size</span><span class="v num" id="m-size">-</span><span class="s" id="m-fit"></span></div>
+            </div>
+            <p class="small calib-status" id="calib-status"></p>
+
+            <div class="callout" id="pause-callout" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></svg>
+              <div>
+                <b>Seal the NFC tag:</b> <span id="pause-text"></span>
+              </div>
+            </div>
+
+            <div class="row gap wrap downloads">
+              <button class="btn primary lg" type="button" id="dl-3mf">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+                <span>Download 3MF</span>
+              </button>
+              <button class="btn lg" type="button" id="dl-stl">STL</button>
+              <button class="btn lg ghost" type="button" id="dl-test" title="Prints four rows of Braille at different dot heights">Braille test strip</button>
+            </div>
+
+            <details class="howto">
+              <summary>Printing steps for <span id="howto-printer">Bambu Lab A1 mini</span></summary>
+              <ol>
+                <li>Open the 3MF in <b>Bambu Studio</b> (File, Import). It lands flat in the middle of the plate.</li>
+                <li>Pick <b>Bambu PLA Basic</b> (or PLA Lite) and the <b>0.20 mm Standard</b> process. Wall loops 2, infill 15%.</li>
+                <li>Supports: <b>off</b> for reliefs. For a 3D figure, turn on <b>tree supports</b>.</li>
+                <li id="howto-pause">Drag the layer slider to the pause layer, right click, <b>Add pause</b>.</li>
+                <li>Slice, check the time and grams, then <b>Print</b>. Type those numbers below once to calibrate.</li>
+              </ol>
+            </details>
+
+            <details class="howto" id="calib">
+              <summary>Calibrate with your slicer</summary>
+              <p class="small muted">After slicing this tile, type what the slicer says. SENTUH learns the ratio for this printer and uses it for every tile after.</p>
+              <div class="row gap wrap">
+                <label class="mini"><span>Grams</span><input type="number" id="c-g" min="0" step="0.1" placeholder="e.g. 18.4"></label>
+                <label class="mini"><span>Hours</span><input type="number" id="c-h" min="0" step="1" placeholder="0"></label>
+                <label class="mini"><span>Minutes</span><input type="number" id="c-m" min="0" max="59" step="1" placeholder="52"></label>
+                <button class="btn sm" type="button" id="c-save">Save</button>
+                <button class="btn sm ghost" type="button" id="c-reset">Reset</button>
+              </div>
+            </details>
+
+            <hr class="sep">
+
+            <div class="tap" id="tap">
+              <div class="tap-copy">
+                <h3>Make it talk</h3>
+                <p class="muted small">Save the tile to get its tap link. Write the link onto an NTAG213 sticker, or print the QR for phones without NFC.</p>
+                <div class="row gap wrap">
+                  <button class="btn clay" type="button" id="btn-save">Save tile</button>
+                  <a class="btn" id="tap-open" target="_blank" rel="noopener" hidden>Open tap page</a>
+                  <button class="btn" type="button" id="btn-nfc" hidden>Write NFC tag</button>
+                </div>
+                <div class="tap-url" id="tap-url" hidden>
+                  <code id="tap-link"></code>
+                  <button class="btn sm ghost" type="button" id="btn-copy">Copy</button>
+                </div>
+                <p class="small muted" id="nfc-help" hidden></p>
+                <div class="voices" id="voices" hidden>
+                  <div class="label-row">
+                    <span class="label" style="margin:0">Natural voices</span>
+                    <button class="btn sm" type="button" id="btn-voices">Make voices</button>
+                  </div>
+                  <div class="voice-row" id="voice-row"></div>
+                  <p class="small muted">Recorded by AI in all four languages, so every phone sounds the same, even without a Tamil or Malay voice installed. A teacher's own recording always plays first.</p>
+                </div>
+              </div>
+              <div class="qr" id="qr" aria-label="QR code for the tap page"></div>
+            </div>
+
+            <footer class="step-foot">
+              <button class="btn ghost" type="button" data-next="tile">Back</button>
+              <span></span>
+            </footer>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Library drawer -->
+  <div class="drawer" id="library" role="dialog" aria-modal="true" aria-labelledby="lib-h" hidden>
+    <div class="drawer-scrim" data-close></div>
+    <div class="drawer-panel">
+      <header>
+        <h2 id="lib-h">Library</h2>
+        <button class="btn icon ghost" type="button" data-close aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </header>
+      <div class="lib-list" id="lib-list"></div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toasts" aria-live="assertive"></div>
+  <script type="module" src="/js/studio.js"></script>
+</body>
+</html>

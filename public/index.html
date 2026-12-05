@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SENTUH · See with your fingers</title>
+  <meta name="description" content="SENTUH turns any photo into a 3D-printed touch tile with a Braille title that describes itself in Bahasa Melayu, English, Mandarin and Tamil.">
+  <meta name="theme-color" content="#f3eee5">
+  <link rel="icon" href="/img/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/landing.css">
+  <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/","fflate":"/vendor/fflate/esm/browser.js"}}</script>
+</head>
+<body>
+  <div class="pinfield" id="pins" aria-hidden="true"></div>
+
+  <div class="page">
+    <header class="nav">
+      <a class="brand" href="/" aria-label="SENTUH home">
+        <svg class="mark" viewBox="0 0 24 34" aria-hidden="true"><circle cx="6" cy="6" r="3.4" class="off"/><circle cx="18" cy="6" r="3.4"/><circle cx="6" cy="17" r="3.4"/><circle cx="18" cy="17" r="3.4" class="off"/><circle cx="6" cy="28" r="3.4"/><circle cx="18" cy="28" r="3.4" class="off"/></svg>
+        <span>sentuh</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#tile">The tile</a>
+        <a href="#why">Why Malaysia</a>
+      </nav>
+      <a class="btn primary sm" href="/studio">Open Studio</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="kicker">For blind &amp; low-vision Malaysians</p>
+          <h1>See with<br>your <em>fingers.</em></h1>
+          <p class="hero-ms" lang="ms">Lihat dengan jari.</p>
+          <p class="lede">SENTUH turns any photo into a palm-sized, 3D-printed touch tile with a Braille title. Tap a phone on it and it tells you what you are holding in Bahasa Melayu, English, 中文 or தமிழ்.</p>
+          <div class="hero-cta">
+            <a class="btn primary lg" href="/studio">Make a tile
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn lg" id="hear-demo" href="/studio#library">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+              Hear a tile
+            </a>
+          </div>
+          <dl class="hero-facts">
+            <div><dt class="num">80 × 60</dt><dd>mm tile, prints in about an hour</dd></div>
+            <div><dt class="num">4</dt><dd>languages spoken on tap</dd></div>
+            <div><dt class="num">&lt; RM5</dt><dd>material per tile</dd></div>
+          </dl>
+        </div>
+
+        <figure class="hero-stage">
+          <div class="stage" id="stage" aria-label="3D preview of a SENTUH tile: a bunga raya flower with Braille title" role="img"></div>
+          <figcaption>
+            <span class="brl" aria-hidden="true">⠃⠥⠝⠛⠁ ⠗⠁⠽⠁</span>
+            <span>Bunga raya, generated from a photo. Drag to turn it.</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="how" id="how" aria-labelledby="how-h">
+        <div class="section-head">
+          <p class="kicker">How it works</p>
+          <h2 id="how-h">From a photo to something you can hold, in four steps.</h2>
+        </div>
+        <ol class="process">
+          <li>
+            <span class="step-no">01</span>
+            <svg class="step-ic" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="4" y="8" width="24" height="17" rx="3"/><path d="M11 8l2-3h6l2 3"/><circle cx="16" cy="16.5" r="4.5"/></svg>
+            <h3>Snap a photo</h3>
+            <p>A teacher, parent or museum guide photographs a textbook picture, an animal, a building, anything.</p>
+          </li>
+          <li>
+            <span class="step-no">02</span>
+            <svg class="step-ic" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 24V8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H11l-5 4z"/><path d="M11 12h10M11 16h6"/></svg>
+            <h3>AI writes the touch tour</h3>
+            <p>A vision model names the subject, writes the Braille title, a 30-second guided touch tour and three facts in four languages. The teacher checks every word.</p>
+          </li>
+          <li>
+            <span class="step-no">03</span>
+            <svg class="step-ic" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M16 4l11 6v12l-11 6-11-6V10z"/><path d="M5 10l11 6 11-6M16 16v12"/></svg>
+            <h3>Hi3D shapes it</h3>
+            <p>Hi3D v3.0 turns the photo into a relief or a full 3D model. SENTUH adds the base, Braille strip and a raised NFC ring, ready for the printer.</p>
+          </li>
+          <li>
+            <span class="step-no">04</span>
+            <svg class="step-ic" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="10" y="4" width="12" height="24" rx="2.5"/><path d="M4 13a8 8 0 0 1 0 6M28 13a8 8 0 0 1 0 6"/></svg>
+            <h3>Feel, tap, listen</h3>
+            <p>The reader explores the shape, reads the Braille, then taps any NFC phone on the ring to hear the tour in their language and ask questions.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="anatomy" id="tile" aria-labelledby="tile-h">
+        <div class="section-head">
+          <p class="kicker">The tile</p>
+          <h2 id="tile-h">Every part has a job for the fingers.</h2>
+          <p class="muted">Designed to tactile-graphics practice: one subject, clear outline, standard Braille spacing, and a fixed layout so every tile is explored the same way.</p>
+        </div>
+        <div class="anatomy-grid">
+          <svg class="tile-diagram" viewBox="0 0 400 300" role="img" aria-label="Top view of the tile with labelled parts">
+            <defs>
+              <filter id="soft" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1d2a2b" flood-opacity=".18"/></filter>
+            </defs>
+            <path d="M25 20 H330 L375 65 V275 Q375 280 370 280 H30 Q25 280 25 275 V25 Q25 20 30 20 Z" fill="#fbf8f2" stroke="#c9bfad" stroke-width="1.5" filter="url(#soft)"/>
+            <path d="M330 20 L375 65" stroke="#c0643c" stroke-width="3" stroke-linecap="round"/>
+            <g transform="translate(130 120)" fill="#e1d8c6" stroke="#9c917d" stroke-width="1.5">
+              <path d="M0 -4 C -22 -20 -34 -55 -15 -75 C -6 -84 6 -84 15 -75 C 34 -55 22 -20 0 -4 Z"/>
+              <path d="M0 -4 C -22 -20 -34 -55 -15 -75 C -6 -84 6 -84 15 -75 C 34 -55 22 -20 0 -4 Z" transform="rotate(72)"/>
+              <path d="M0 -4 C -22 -20 -34 -55 -15 -75 C -6 -84 6 -84 15 -75 C 34 -55 22 -20 0 -4 Z" transform="rotate(144)"/>
+              <path d="M0 -4 C -22 -20 -34 -55 -15 -75 C -6 -84 6 -84 15 -75 C 34 -55 22 -20 0 -4 Z" transform="rotate(216)"/>
+              <path d="M0 -4 C -22 -20 -34 -55 -15 -75 C -6 -84 6 -84 15 -75 C 34 -55 22 -20 0 -4 Z" transform="rotate(288)"/>
+            </g>
+            <circle cx="300" cy="125" r="42" fill="none" stroke="#2c6a5c" stroke-width="9"/>
+            <circle cx="300" cy="125" r="7" fill="#2c6a5c"/>
+            <line x1="45" y1="226" x2="355" y2="226" stroke="#9c917d" stroke-width="3" stroke-linecap="round"/>
+            <g fill="#1d2a2b" id="brl-dots"></g>
+            <g class="callouts" font-family="Atkinson Hyperlegible, sans-serif" font-size="12" fill="#44524f">
+              <g><circle cx="352" cy="42" r="10" fill="#c0643c"/><text x="352" y="46" text-anchor="middle" fill="#fff" font-weight="700">1</text></g>
+              <g><circle cx="130" cy="120" r="10" fill="#1d2a2b"/><text x="130" y="124" text-anchor="middle" fill="#fff" font-weight="700">2</text></g>
+              <g><circle cx="300" cy="125" r="10" fill="#c0643c"/><text x="300" y="129" text-anchor="middle" fill="#fff" font-weight="700">3</text></g>
+              <g><circle cx="200" cy="226" r="10" fill="#1d2a2b"/><text x="200" y="230" text-anchor="middle" fill="#fff" font-weight="700">4</text></g>
+              <g><circle cx="45" cy="256" r="10" fill="#c0643c"/><text x="45" y="260" text-anchor="middle" fill="#fff" font-weight="700">5</text></g>
+            </g>
+          </svg>
+          <ol class="parts">
+            <li><b>Clipped corner</b><span>Top right. Tells the hand which way is up before anything else.</span></li>
+            <li><b>The subject</b><span>Raised relief or a small 3D figure, with a crisp outline you can trace.</span></li>
+            <li><b>Tap ring with NFC</b><span>A raised ring with a dot in the middle. The NTAG213 chip is sealed inside the base.</span></li>
+            <li><b>Divider</b><span>A low ridge that separates the picture from the words.</span></li>
+            <li><b>Braille title</b><span>Standard Marburg spacing (2.5 / 6.0 mm). SENTUH counts every cell so the title always fits.</span></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="why" id="why" aria-labelledby="why-h">
+        <div class="section-head">
+          <p class="kicker">Why Malaysia, why now</p>
+          <h2 id="why-h">Pictures are still missing from blind learners' books.</h2>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <p class="big num">69,000+</p>
+            <p>Malaysians are registered with a visual impairment.</p>
+            <cite>The Star, 2026</cite>
+          </div>
+          <div class="stat">
+            <p class="big">By hand</p>
+            <p>MAB staff were reported rebuilding textbook pictures with cardboard and string.</p>
+            <cite>The Star, 2021</cite>
+          </div>
+          <div class="stat">
+            <p class="big">Too few</p>
+            <p>experts can convert reference books, so Braille titles stay scarce.</p>
+            <cite>The Sun</cite>
+          </div>
+          <div class="stat">
+            <p class="big">Eroding</p>
+            <p>Blind children rely more on audio and phones, and tactile reading skills are slipping.</p>
+            <cite>FMT, Jan 2026</cite>
+          </div>
+        </div>
+        <div class="why-answer">
+          <p class="serif">SENTUH keeps touch and Braille in the loop, and adds sound only where it helps. One photo, one hour of printing, a few ringgit, and the phone people already carry.</p>
+          <a class="btn clay lg" href="/studio">Try it with a photo</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div>
+        <span class="brl" aria-hidden="true">⠎⠑⠝⠞⠥⠓</span>
+        <p>SENTUH · Build for Malaysia AI Hackathon 2026 · Track 01 Inclusive Services &amp; Language Accessibility · Hi3D AI 3D special track</p>
+      </div>
+      <p class="muted">3D by <a href="https://hi3d.ai" target="_blank" rel="noopener">Hi3D</a>. Every description is approved by a teacher before printing.</p>
+    </footer>
+  </div>
+
+  <script type="module" src="/js/landing.js"></script>
+</body>
+</html>

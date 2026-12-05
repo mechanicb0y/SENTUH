@@ -1,0 +1,60 @@
+.tap-body {
+  --bg: #16201f; --fg: #f3eee5; --fg-2: #b9c4bf; --acc: #7cc3ad; --acc-ink: #0f2a24; --warm: #e8a77f; --panel: rgba(255,255,255,.06); --line-c: rgba(243,238,229,.14);
+  background: var(--bg); color: var(--fg);
+  min-height: 100svh;
+}
+.tap-page { min-height: 100svh; display: flex; flex-direction: column; max-width: 640px; margin: 0 auto; padding: max(14px, env(safe-area-inset-top)) 18px max(18px, env(safe-area-inset-bottom)); gap: 18px; }
+
+.tap-top { display: flex; justify-content: space-between; align-items: center; }
+.tap-brand { display: inline-flex; gap: 8px; align-items: center; color: var(--fg); text-decoration: none; font: 600 20px/1 var(--serif); }
+.tap-brand svg { width: 13px; height: 18px; fill: var(--acc); }
+
+.langs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; background: var(--panel); border-radius: 999px; padding: 5px; border: 1px solid var(--line-c); }
+.langs button { min-height: 48px; border-radius: 999px; border: 0; background: transparent; color: var(--fg-2); font-weight: 700; font-size: 17px; cursor: pointer; }
+.langs button[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+
+.tap-main { flex: 1; display: grid; place-items: center; align-content: center; gap: 18px; text-align: center; padding: 10px 0; }
+.listen {
+  position: relative; width: min(66vw, 300px); aspect-ratio: 1; border-radius: 50%;
+  border: 0; cursor: pointer; color: var(--acc-ink);
+  background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--acc) 70%, #fff), var(--acc) 60%);
+  box-shadow: 0 0 0 10px color-mix(in srgb, var(--acc) 16%, transparent), 0 30px 60px -20px rgba(0,0,0,.6), inset 0 -10px 30px rgba(0,0,0,.15);
+  transition: transform .2s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.listen:active { transform: scale(.97); }
+.listen-core { position: relative; z-index: 2; display: grid; justify-items: center; gap: 6px; }
+.listen svg { width: 30%; height: auto; }
+.listen .ic-stop { display: none; }
+.listen.playing .ic-play { display: none; }
+.listen.playing .ic-stop { display: block; }
+.listen-label { font: 700 clamp(20px, 6vw, 28px)/1 var(--sans); letter-spacing: .01em; }
+.rings { position: absolute; inset: 0; pointer-events: none; }
+.rings i { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--acc); opacity: 0; }
+.listen.playing .rings i { animation: ring 2.4s var(--ease) infinite; }
+.listen.playing .rings i:nth-child(2) { animation-delay: .8s; }
+.listen.playing .rings i:nth-child(3) { animation-delay: 1.6s; }
+@keyframes ring { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.55); opacity: 0; } }
+
+.tap-title { font-size: clamp(34px, 10vw, 56px); line-height: 1.02; color: var(--fg); max-width: 12em; }
+.tap-brl { font-size: 26px; color: var(--fg-2); letter-spacing: .18em; min-height: 1em; }
+.tap-hint { color: var(--fg-2); font-size: 17px; }
+
+.tap-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.act {
+  min-height: 72px; border-radius: 22px; border: 1.5px solid var(--line-c); background: var(--panel); color: var(--fg);
+  font: 700 20px/1 var(--sans); display: flex; align-items: center; justify-content: center; gap: 12px; cursor: pointer;
+}
+.act svg { width: 28px; height: 28px; }
+.act.on { background: var(--warm); color: #2a160c; border-color: var(--warm); }
+.act.sm { min-height: 52px; min-width: 56px; font-size: 22px; border-radius: 16px; }
+.ask-form { display: flex; gap: 8px; }
+.ask-form input { flex: 1; background: var(--panel); border: 1.5px solid var(--line-c); color: var(--fg); border-radius: 16px; padding: 12px 14px; font-size: 18px; }
+
+.transcript { display: grid; gap: 12px; }
+.text { color: var(--fg-2); font-size: 18px; line-height: 1.6; }
+.text .now { color: var(--fg); background: color-mix(in srgb, var(--acc) 22%, transparent); border-radius: 6px; box-decoration-break: clone; -webkit-box-decoration-break: clone; padding: 1px 3px; }
+.answer { background: var(--panel); border: 1px solid var(--line-c); border-radius: 18px; padding: 14px 16px; font-size: 19px; line-height: 1.5; color: var(--fg); }
+.answer b { display: block; font-size: 14px; color: var(--fg-2); margin-bottom: 4px; }
+.tap-foot { text-align: center; color: var(--fg-2); font-size: 13px; opacity: .8; }
+.tap-body .pinfield { opacity: .55; }

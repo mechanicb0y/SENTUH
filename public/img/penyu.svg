@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="800" height="800">
+  <rect width="400" height="400" fill="#eef1ec"/>
+  <g transform="translate(200 210)" stroke="#23463c" stroke-width="3">
+    <g fill="#5e8f6f">
+      <path d="M-70 -40 C -130 -90 -175 -70 -170 -40 C -160 -20 -110 -20 -75 -10 Z"/>
+      <path d="M70 -40 C 130 -90 175 -70 170 -40 C 160 -20 110 -20 75 -10 Z"/>
+      <path d="M-60 60 C -100 80 -110 110 -90 115 C -70 118 -55 95 -40 75 Z"/>
+      <path d="M60 60 C 100 80 110 110 90 115 C 70 118 55 95 40 75 Z"/>
+      <path d="M0 -95 C -22 -100 -34 -130 -20 -150 C -8 -165 8 -165 20 -150 C 34 -130 22 -100 0 -95 Z"/>
+      <path d="M0 95 L -8 120 L 8 120 Z"/>
+    </g>
+    <ellipse rx="92" ry="105" fill="#7a6a3f"/>
+    <g fill="#a08a52">
+      <path d="M0 -55 L 32 -30 L 22 10 L -22 10 L -32 -30 Z"/>
+      <path d="M0 15 L 30 15 L 40 50 L 0 75 L -40 50 L -30 15 Z"/>
+      <path d="M-40 -35 L -80 -50 L -88 0 L -40 5 Z"/>
+      <path d="M40 -35 L 80 -50 L 88 0 L 40 5 Z"/>
+      <path d="M-45 15 L -86 15 L -70 60 L -45 50 Z"/>
+      <path d="M45 15 L 86 15 L 70 60 L 45 50 Z"/>
+      <path d="M-30 -38 L -40 -88 L 0 -100 L 40 -88 L 30 -38 L 0 -60 Z"/>
+    </g>
+    <circle cx="-9" cy="-135" r="4" fill="#23463c" stroke="none"/>
+    <circle cx="9" cy="-135" r="4" fill="#23463c" stroke="none"/>
+  </g>
+</svg>

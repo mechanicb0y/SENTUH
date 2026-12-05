@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SENTUH</title>
+  <meta name="theme-color" content="#16201f">
+  <link rel="icon" href="/img/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/tap.css">
+</head>
+<body class="tap-body">
+  <div class="pinfield" id="pins" aria-hidden="true"></div>
+  <div class="page tap-page">
+    <header class="tap-top">
+      <a class="tap-brand" href="/" aria-label="SENTUH">
+        <svg viewBox="0 0 24 34" aria-hidden="true"><circle cx="6" cy="6" r="3.4" opacity=".3"/><circle cx="18" cy="6" r="3.4"/><circle cx="6" cy="17" r="3.4"/><circle cx="18" cy="17" r="3.4" opacity=".3"/><circle cx="6" cy="28" r="3.4"/><circle cx="18" cy="28" r="3.4" opacity=".3"/></svg>
+        sentuh
+      </a>
+    </header>
+
+    <nav class="langs" id="langs" aria-label="Language">
+      <button type="button" data-lang="ms" lang="ms">BM</button>
+      <button type="button" data-lang="en" lang="en">English</button>
+      <button type="button" data-lang="zh" lang="zh">中文</button>
+      <button type="button" data-lang="ta" lang="ta">தமிழ்</button>
+    </nav>
+
+    <main class="tap-main">
+      <button class="listen" id="listen" type="button" aria-describedby="title">
+        <span class="rings" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="listen-core">
+          <svg class="ic-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+          <svg class="ic-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5" fill="currentColor"/></svg>
+          <span class="listen-label" id="listen-label">Dengar</span>
+        </span>
+      </button>
+      <h1 class="tap-title" id="title" aria-live="polite">…</h1>
+      <p class="brl tap-brl" id="brl" aria-hidden="true"></p>
+      <p class="tap-hint" id="hint"></p>
+    </main>
+
+    <section class="tap-actions">
+      <button class="act" type="button" id="facts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+        <span id="facts-label">Fakta</span>
+      </button>
+      <button class="act" type="button" id="ask">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+        <span id="ask-label">Tanya</span>
+      </button>
+    </section>
+
+    <form class="ask-form" id="ask-form" hidden>
+      <input id="ask-input" type="text" autocomplete="off" enterkeyhint="send">
+      <button class="act sm" type="submit" id="ask-send">→</button>
+    </form>
+
+    <section class="transcript" aria-live="polite">
+      <p id="answer" class="answer" hidden></p>
+      <p id="text" class="text"></p>
+    </section>
+
+    <footer class="tap-foot">
+      <span id="foot"></span>
+    </footer>
+  </div>
+  <script type="module" src="/js/tap.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="800" height="800">
+  <rect width="400" height="400" fill="#f7f4ee"/>
+  <g transform="translate(200 205)">
+    <g fill="#c8382c" stroke="#8e1f17" stroke-width="3">
+      <path id="p" d="M0 -6 C -48 -40 -70 -110 -30 -150 C -12 -168 12 -168 30 -150 C 70 -110 48 -40 0 -6 Z"/>
+      <use href="#p" transform="rotate(72)"/>
+      <use href="#p" transform="rotate(144)"/>
+      <use href="#p" transform="rotate(216)"/>
+      <use href="#p" transform="rotate(288)"/>
+    </g>
+    <g fill="none" stroke="#8e1f17" stroke-width="2.5" opacity=".7">
+      <path d="M0 -20 L0 -120"/><path d="M0 -20 L0 -120" transform="rotate(72)"/><path d="M0 -20 L0 -120" transform="rotate(144)"/><path d="M0 -20 L0 -120" transform="rotate(216)"/><path d="M0 -20 L0 -120" transform="rotate(288)"/>
+    </g>
+    <circle r="22" fill="#6d1410"/>
+    <path d="M0 0 C 30 -30 60 -60 95 -95" stroke="#e9b44c" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <g fill="#f2c94c"><circle cx="95" cy="-95" r="9"/><circle cx="82" cy="-106" r="7"/><circle cx="106" cy="-82" r="7"/><circle cx="74" cy="-90" r="6"/><circle cx="90" cy="-74" r="6"/></g>
+  </g>
+</svg>

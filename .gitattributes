@@ -1,0 +1,7 @@
+* text=auto
+*.stl binary
+*.glb binary
+*.3mf binary
+*.wav binary
+*.jpg binary
+*.png binary

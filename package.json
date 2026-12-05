@@ -1,0 +1,24 @@
+{
+  "name": "sentuh",
+  "version": "1.0.0",
+  "private": true,
+  "description": "SENTUH - see with your fingers. Photo to 3D-printed touch tile with Braille and a talking NFC tap.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource/atkinson-hyperlegible": "^5.3.0",
+    "express": "^5.3.0",
+    "fflate": "^0.8.3",
+    "multer": "^2.5.0",
+    "qrcode": "^1.5.4",
+    "three": "^0.187.0"
+  }
+}

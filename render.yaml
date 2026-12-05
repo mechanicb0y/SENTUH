@@ -1,0 +1,31 @@
+# One-click deploy on Render (free web service). Keys are entered in the Render dashboard, never in this file.
+services:
+  - type: web
+    name: sentuh
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --no-audit --no-fund
+    startCommand: node server.js
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: HI3D_ACCESS_KEY
+        sync: false
+      - key: HI3D_SECRET_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash
+      - key: GEMINI_TTS_MODEL
+        value: gemini-3.8-flash-tts
+      - key: GEMINI_VOICE
+        value: Sulafat
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_MODEL
+        value: google/gemma-4-31b-it:free
+      - key: OLLAMA_DISABLE
+        value: "1"
