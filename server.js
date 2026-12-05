@@ -26,6 +26,9 @@ const dir = (k, ...p) => path.join(DATA, DIRS[k], ...p);
 const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', true); // behind a host's HTTPS proxy, links and QR codes must say https
+// An old address can send every visitor (and every NFC tag written with it) to the new one
+const MOVED_TO = (process.env.REDIRECT_TO || '').replace(/\/+$/, '');
+if (/^https:\/\/[\w.-]+$/.test(MOVED_TO)) app.use((req, res) => res.redirect(301, MOVED_TO + req.originalUrl));
 app.use(express.json({ limit: '2mb' }));
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 40 * 1024 * 1024 } });
 

@@ -4,7 +4,7 @@ services:
     name: sentuh
     runtime: node
     plan: free
-    region: singapore
+    region: oregon   # Gemini refuses requests from Render's Singapore region
     buildCommand: npm ci --no-audit --no-fund
     startCommand: node server.js
     healthCheckPath: /
