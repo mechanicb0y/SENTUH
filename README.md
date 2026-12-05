@@ -4,7 +4,7 @@
 
 Built for the **Build for Malaysia AI Hackathon 2026** (Track 01 + Hi3D AI 3D special track).
 
-**Live demo:** https://sentuh.onrender.com  ·  Studio: https://sentuh.onrender.com/studio  ·  Demo tile tap page: https://sentuh.onrender.com/t/bunga1
+**Live demo:** https://sentuh-app.onrender.com  ·  Studio: https://sentuh-app.onrender.com/studio  ·  Demo tile tap page: https://sentuh-app.onrender.com/t/bunga1
 
 ![A Hi3D hibiscus standing on an 80 × 60 mm SENTUH tile, in sand-coloured filament](docs/screenshots/hibiscus-sand.jpg)
 
@@ -23,7 +23,7 @@ What the fingers find on the tile (90 × 130 mm, prints in about 1 h 8 min, abou
 - The **eight-pointed star** floor plan (from Islamic geometric art) as sharp ridges along each tower.
 - The Braille title **petronas**, and an NFC ring that tells the story in BM, English, 中文 and தமிழ், with three facts each.
 
-We designed this model ourselves in code (`scripts/make-petronas.mjs`): a half relief with a flat back so it prints without supports, with the pinnacles and the bridge drawn thicker than real so a fingertip can find them. Try it: [tap page](https://sentuh.onrender.com/t/menara), or open "Petronas Twin Towers" from the Library in the [Studio](https://sentuh.onrender.com/studio).
+We designed this model ourselves in code (`scripts/make-petronas.mjs`): a half relief with a flat back so it prints without supports, with the pinnacles and the bridge drawn thicker than real so a fingertip can find them. Try it: [tap page](https://sentuh-app.onrender.com/t/menara), or open "Petronas Twin Towers" from the Library in the [Studio](https://sentuh-app.onrender.com/studio).
 
 
 ## Important for judges: Hi3D credits
@@ -64,6 +64,8 @@ The repo is ready for [Render](https://render.com) (free web service, no card ne
 1. Sign in to Render with GitHub and choose **New → Blueprint**, then pick this repository. It reads `render.yaml`.
 2. Paste the keys when Render asks: `HI3D_ACCESS_KEY`, `HI3D_SECRET_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`. They stay in Render's settings, never in the repo.
 3. Render gives you `https://sentuh-xxxx.onrender.com`. NFC tags and QR codes use that address automatically.
+
+Pick a US or EU region (the blueprint uses Oregon): Google's Gemini API refuses requests from Render's Singapore region, which silences the voices and the spoken questions.
 
 Free services sleep after 15 minutes without visitors and take about a minute to wake, so open the link once before a demo. Saved tiles live on the server's disk, which a free service resets when it restarts; the demo tile in `seed/` is put back every time.
 
