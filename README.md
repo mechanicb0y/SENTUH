@@ -4,7 +4,7 @@
 
 Built for the **Build for Malaysia AI Hackathon 2026** (Track 01 + Hi3D AI 3D special track).
 
-**Live demo:** LIVE_DEMO_URL  ·  Studio: LIVE_DEMO_URL/studio  ·  Demo tile tap page: LIVE_DEMO_URL/t/bunga1
+**Live demo:** https://sentuh.onrender.com  ·  Studio: https://sentuh.onrender.com/studio  ·  Demo tile tap page: https://sentuh.onrender.com/t/bunga1
 
 ![The Studio with a Hi3D hibiscus standing on an 80 × 60 mm tile](docs/screenshots/studio-tile.jpg)
 
