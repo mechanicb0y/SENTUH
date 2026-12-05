@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "SENTUH Hi3D helper",
+  "version": "1.0.0",
+  "description": "Puts the SENTUH photo into Hi3D for you, and brings the downloaded 3D model straight back to SENTUH step 4.",
+  "permissions": ["downloads", "storage", "scripting", "tabs"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://sentuh-app.onrender.com/*", "https://sentuh.onrender.com/*", "http://localhost/*", "http://127.0.0.1/*"],
+      "js": ["sentuh.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.hi3d.ai/*", "https://hi3d.ai/*"],
+      "js": ["hi3d-main.js"],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://www.hi3d.ai/*", "https://hi3d.ai/*"],
+      "js": ["hi3d.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": { "128": "icon128.png" }
+}

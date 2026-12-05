@@ -36,6 +36,8 @@ To get the real Hi3D result anyway, step 3 hands the job to the **Hi3D website**
 2. SENTUH shows the step 1 photos ready to drag onto the Hi3D tab (or **Save photos** for Hi3D's Upload button), and lists the few Hi3D settings that matter for touch.
 3. Generate and download in Hi3D. In Chrome or Edge, choose the Downloads folder once: SENTUH watches it, imports the model the moment the download finishes, and moves on to **step 4**. In other browsers (Brave, Firefox, Safari), drop the file on the card or press **Upload 3D model**.
 
+**One-click version: the SENTUH helper.** A web page cannot fill in another website or pick up a download, so we wrote a tiny browser extension ([`extension/`](extension), install page at [`/helper`](https://sentuh-app.onrender.com/helper)) for Chrome, Edge, Opera GX and Brave. With it, Hi3D opens with the photo already in its upload box, and the moment you press Hi3D's Download button the model comes straight back to SENTUH and step 4 opens. No dragging, no file picking.
+
 A web page is not allowed to fill in another website's form or press its buttons, so the paste and the Generate click stay with the user. Everything around them is automatic.
 
 Big Hi3D files are read and simplified on your own device first (a 5-million-triangle, 115 MB file becomes about 300k triangles and 15 MB). **Standing / Lying down** under the model list switches the pose.

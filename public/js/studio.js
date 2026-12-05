@@ -765,6 +765,7 @@ function startHandoff(kind) {
   if (!state.photos.length) { toast('Add a photo in step 1 first. Hi3D makes the model from it.', 'err'); go('photo'); return; }
   // (Hi3D must open during the click, or the browser blocks it.)
   const win = openHi3d(kind);
+  sendToHelper(kind);
   handoff.kind = kind; handoff.since = Date.now(); handoff.sizes.clear();
   $('#handoff-open').href = HI3D_PANEL[kind];
   $('#handoff-photos').innerHTML = state.photos.map((p, i) =>
@@ -774,9 +775,35 @@ function startHandoff(kind) {
   $('#handoff').hidden = false;
   $('#hi3d-web').scrollIntoView({ behavior: 'smooth', block: 'start' });
   toast(win ? 'Hi3D is open in a new tab. Drag the photo onto that tab, or press <b>Save photos</b> and use Hi3D’s Upload button.' : 'Your browser blocked the Hi3D tab. Press <b>Open Hi3D again</b>.');
+  $('#handoff-helper').hidden = Boolean(helper());
+  $('#handoff-step1').innerHTML = helper()
+    ? '<b>The photo goes into Hi3D by itself.</b> If it does not, drag it onto the Hi3D tab.'
+    : '<b>Drag the photo onto the Hi3D tab</b> at the top of the browser, wait for the tab to open, and drop it on the page. Or press <b>Save photos</b> and use Hi3D’s Upload button.';
   renderWatch();
+  if (helper()) return;
   if (handoff.dir) startWatch(); else restoreDir();
 }
+/* The SENTUH helper (a small browser extension, see /helper) puts the photo into Hi3D and brings the
+   downloaded model back here by itself. The page only talks to it through window messages. */
+const helper = () => document.documentElement.dataset.sentuhHelper;
+async function sendToHelper(kind) {
+  if (!helper()) return;
+  const photos = [];
+  for (const [i, p] of state.photos.slice(0, 4).entries()) {
+    const blob = p.blob || await (await fetch(p.url)).blob();
+    photos.push({ name: `${slug(state.words.subject || 'sentuh')}-${i + 1}.jpg`, type: blob.type || 'image/jpeg', buf: await blob.arrayBuffer() });
+  }
+  window.postMessage({ sentuh: 'handoff', kind, photos }, location.origin);
+}
+window.addEventListener('message', (e) => {
+  if (e.source !== window || e.origin !== location.origin) return;
+  if (e.data?.sentuh === 'model' && e.data.buf) {
+    if (!handoff.kind) handoff.kind = 'figure';
+    toast(`Got <b>${esc(e.data.name)}</b> from Hi3D. Bringing it in…`);
+    if (state.step !== 'shape') go('shape', { scroll: false });
+    uploadMesh(new File([e.data.buf], e.data.name));
+  } else if (e.data?.sentuh === 'note') toast(esc(e.data.text), 'err');
+});
 function finishHandoff() {
   stopWatch();
   handoff.kind = null;
@@ -789,6 +816,7 @@ const canWatch = 'showDirectoryPicker' in window;
 function renderWatch() {
   const btn = $('#handoff-folder'), st = $('#handoff-status');
   $('#handoff-watch').classList.toggle('on', Boolean(handoff.dir));
+  if (helper()) { btn.hidden = true; st.textContent = 'The SENTUH helper brings it back here by itself and opens step 4.'; return; }
   if (!canWatch) { btn.hidden = true; st.textContent = 'Then come back here and drop the file on this card (this browser cannot watch the Downloads folder).'; return; }
   btn.hidden = Boolean(handoff.dir);
   st.textContent = handoff.dir ? `Watching "${handoff.dir.name}" for the model…` : 'Or drop the downloaded file on this card.';

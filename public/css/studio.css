@@ -366,3 +366,5 @@ input[type="range"] { width: 100%; accent-color: var(--jade); height: 22px; }
 
 .handoff-tips { margin: 6px 0 0; padding-left: 18px; }
 .handoff-photos img { width: 88px; height: 88px; }
+.handoff-helper { margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; background: var(--paper, #fbf7ef); border: 1px dashed currentColor; }
+.handoff-helper a { font-weight: 600; }
