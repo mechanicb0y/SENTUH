@@ -693,6 +693,7 @@ async function uploadMesh(f) {
     const meta = orig > tris * 1.2 ? `${fmtTris(orig)} → ${fmtTris(tris)} triangles` : `${fmtTris(tris)} triangles`;
     state.userHeight = false;
     addModel({ kind: 'upload', url: r.url, ext, geometry: g, label: f.name, meta });
+    if (handoff.kind) { finishHandoff(); note.close(); return; }
     $('#models')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     note.close();
     toast('Model placed on the tile, standing up. Choose <b>Lying down</b> under the model list for a lower, sturdier tile.' + (orig > tris * 1.2 ? ` Simplified from ${fmtTris(orig)} to ${fmtTris(tris)} triangles so it stays fast.` : ''));
@@ -723,7 +724,7 @@ $('#mesh-file').addEventListener('change', (e) => { uploadMesh(e.target.files?.[
 {
   const zone = $('.step[data-step="shape"]');
   const hint = [$('#hi3d-web'), $('#mesh-drop')];
-  const isFile = (e) => [...(e.dataTransfer?.types || [])].includes('Files');
+  const isFile = (e) => !handoff.dragging && [...(e.dataTransfer?.types || [])].includes('Files');
   zone.addEventListener('dragover', (e) => { if (!isFile(e)) return; e.preventDefault(); hint.forEach((h) => h.classList.add('over')); });
   zone.addEventListener('dragleave', (e) => { if (!zone.contains(e.relatedTarget)) hint.forEach((h) => h.classList.remove('over')); });
   zone.addEventListener('drop', (e) => {
@@ -733,6 +734,129 @@ $('#mesh-file').addEventListener('change', (e) => { uploadMesh(e.target.files?.[
     if (f) uploadMesh(f); else toast('That is not a 3D model. Drop an STL, GLB, OBJ, FBX, 3MF or ZIP.', 'err');
   });
 }
+
+/* Hi3D website hand-off. A web page cannot fill in another site's form, so SENTUH does everything around it:
+   opens the right Hi3D panel, copies a description written for touch, offers the photos to drag in (and saves
+   them to Downloads), then watches the Downloads folder (Chrome/Edge) and brings the finished model straight back. */
+const HI3D_PANEL = { relief: 'https://www.hi3d.ai/workspace?panel=relief', figure: 'https://www.hi3d.ai/workspace?panel=generate-3d' };
+const handoff = { kind: null, since: 0, dir: null, timer: null, sizes: new Map(), busy: false, dragging: false };
+function handoffPrompt(kind) {
+  const w = state.words;
+  const subj = (w.subject || w.title?.en || 'the object in the photo').trim();
+  const n = state.photos.length;
+  const text = kind === 'relief'
+    ? `A tactile bas-relief of ${subj}, to be 3D printed on a small tile and explored by touch by blind readers. Flat back. The subject stands out clearly from the background with bold, simple outlines and deep gaps between its parts. No text, no frame, no background clutter.`
+    : `One solid 3D model of ${subj}, to be 3D printed and held by blind learners. A single piece that stands on a flat, stable bottom, with thick parts and no thin fragile bits. No background, no text.`;
+  const many = n > 1 ? ` The ${n} photos show the same ${subj} from different sides; the first one is the main view.` : '';
+  const tip = w.touch_tips ? ` Make this easy to feel: ${w.touch_tips}` : '';
+  return text + many + tip;
+}
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch {}
+  const ta = $('#handoff-prompt'); ta.focus(); ta.select();
+  try { return document.execCommand('copy'); } catch { return false; }
+}
+function startHandoff(kind) {
+  if (!state.photos.length) { toast('Add a photo in step 1 first. Hi3D makes the model from it.', 'err'); go('photo'); return; }
+  // open the tab straight away, while the click still counts (otherwise the browser blocks it)
+  window.open(HI3D_PANEL[kind], 'hi3d');
+  handoff.kind = kind; handoff.since = Date.now(); handoff.sizes.clear();
+  const prompt = handoffPrompt(kind);
+  $('#handoff-prompt').value = prompt;
+  $('#handoff-open').href = HI3D_PANEL[kind];
+  $('#handoff-photos').innerHTML = state.photos.map((p, i) =>
+    `<img src="${esc(p.url)}" alt="Photo ${i + 1}" draggable="true" data-i="${i}" title="Drag me into Hi3D">`).join('');
+  $('#handoff').hidden = false;
+  copyText(prompt).then((ok) => toast(ok ? 'Hi3D is open. The description is copied: paste it there, then drag the photos in.' : 'Hi3D is open. Copy the description below and drag the photos in.'));
+  // a copy of each photo in Downloads, for Hi3D's own "choose file" button
+  state.photos.forEach((p, i) => {
+    const a = document.createElement('a');
+    a.href = p.url; a.download = `${slug(state.words.subject || 'sentuh')}-${i + 1}.${(p.blob?.type || 'image/jpeg').split('/')[1].replace('jpeg', 'jpg')}`;
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  renderWatch();
+  if (handoff.dir) startWatch(); else restoreDir();
+}
+function finishHandoff() {
+  stopWatch();
+  handoff.kind = null;
+  $('#handoff').hidden = true;
+  toast('Your Hi3D model is on the tile. Now set the size and Braille.');
+  go('tile');
+}
+function closeHandoff() { stopWatch(); handoff.kind = null; $('#handoff').hidden = true; }
+const canWatch = 'showDirectoryPicker' in window;
+function renderWatch() {
+  const btn = $('#handoff-folder'), st = $('#handoff-status');
+  $('#handoff-watch').classList.toggle('on', Boolean(handoff.dir));
+  if (!canWatch) { btn.hidden = true; st.textContent = 'Then come back here and drop the file on this card (this browser cannot watch the Downloads folder).'; return; }
+  btn.hidden = Boolean(handoff.dir);
+  st.textContent = handoff.dir ? `Watching "${handoff.dir.name}" for the model…` : 'Or drop the downloaded file on this card.';
+}
+// remember the chosen folder between visits
+const idb = () => new Promise((res, rej) => { const r = indexedDB.open('sentuh', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+async function kv(key, val) {
+  const db = await idb();
+  return new Promise((res) => {
+    const tx = db.transaction('kv', val === undefined ? 'readonly' : 'readwrite');
+    const rq = val === undefined ? tx.objectStore('kv').get(key) : tx.objectStore('kv').put(val, key);
+    rq.onsuccess = () => res(rq.result); rq.onerror = () => res(null);
+  });
+}
+async function restoreDir() {
+  if (!canWatch) return;
+  try {
+    const h = await kv('downloads');
+    if (h && (await h.queryPermission({ mode: 'read' })) === 'granted') { handoff.dir = h; renderWatch(); startWatch(); }
+    else if (h) { handoff.saved = h; $('#handoff-folder').textContent = `Bring it back by itself: watch "${h.name}" again`; }
+  } catch {}
+}
+$('#handoff-folder').addEventListener('click', async () => {
+  try {
+    if (handoff.saved && (await handoff.saved.requestPermission({ mode: 'read' })) === 'granted') handoff.dir = handoff.saved;
+    else handoff.dir = await window.showDirectoryPicker({ id: 'sentuh-downloads', startIn: 'downloads', mode: 'read' });
+    kv('downloads', handoff.dir);
+    renderWatch(); startWatch();
+  } catch (e) { if (e.name !== 'AbortError') toast(esc(e.message), 'err'); }
+});
+function startWatch() { stopWatch(); handoff.timer = setInterval(checkDownloads, 2000); checkDownloads(); }
+function stopWatch() { clearInterval(handoff.timer); handoff.timer = null; }
+async function checkDownloads() {
+  if (!handoff.kind || !handoff.dir || handoff.busy) return;
+  handoff.busy = true;
+  try {
+    for await (const [name, h] of handoff.dir.entries()) {
+      if (h.kind !== 'file' || !MESH_RE.test(name)) continue;
+      const f = await h.getFile();
+      if (f.lastModified < handoff.since - 5000 || !f.size) continue;
+      // wait until the browser has finished writing it (same size twice in a row)
+      if (handoff.sizes.get(name) !== f.size) { handoff.sizes.set(name, f.size); continue; }
+      stopWatch();
+      $('#handoff-status').textContent = `Found ${name}. Bringing it in…`;
+      await uploadMesh(f);
+      if (handoff.kind) startWatch(); // the upload failed: keep watching
+      break;
+    }
+  } catch (e) { $('#handoff-status').textContent = 'Lost access to the folder. Choose it again.'; handoff.dir = null; renderWatch(); }
+  finally { handoff.busy = false; }
+}
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-handoff]'); if (b) startHandoff(b.dataset.handoff); });
+$('#handoff-copy').addEventListener('click', () => copyText($('#handoff-prompt').value).then((ok) => ok && toast('Description copied.')));
+$('#handoff-close').addEventListener('click', closeHandoff);
+$('#handoff-photos').addEventListener('dragstart', (e) => {
+  const img = e.target.closest('img'); if (!img) return;
+  handoff.dragging = true;
+  const p = state.photos[+img.dataset.i];
+  // gives other apps the real file, not just a link
+  if (p?.blob) e.dataTransfer.setData('DownloadURL', `${p.blob.type || 'image/jpeg'}:${img.alt.replace(/\s/g, '-')}.jpg:${p.url}`);
+});
+document.addEventListener('dragend', () => { handoff.dragging = false; });
+// Back from the Hi3D tab without a watched folder: point at the drop area
+window.addEventListener('focus', () => {
+  if (!handoff.kind) return;
+  if (handoff.dir) { checkDownloads(); return; }
+  if (Date.now() - handoff.since > 8000) { $('#hi3d-web').classList.add('over'); setTimeout(() => $('#hi3d-web').classList.remove('over'), 2500); }
+});
 
 /* ------------------------------------------------------------------ 4. tile */
 let viewer = null;

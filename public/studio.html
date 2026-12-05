@@ -214,15 +214,34 @@
             <input type="file" id="mesh-file" accept=".stl,.glb,.gltf,.obj,.fbx,.3mf,.zip" hidden>
             <div class="hi3d-web" id="hi3d-web">
               <div class="hi3d-web-text">
-                <p class="hi3d-web-title">Made the model on the Hi3D website?</p>
-                <p class="small muted">Download it there (STL, GLB, OBJ, FBX or the ZIP) and drop it here. It is placed and scaled onto the tile for you.</p>
+                <p class="hi3d-web-title">Make it on the Hi3D website</p>
+                <p class="small muted">Opens Hi3D with your photos and a description ready. When Hi3D finishes and you download the model, SENTUH brings it in and moves on to step 4.</p>
               </div>
               <div class="hi3d-web-actions">
-                <label class="btn primary" for="mesh-file" id="btn-upload-model">
+                <button type="button" class="btn primary" data-handoff="relief">Relief on Hi3D</button>
+                <button type="button" class="btn ghost" data-handoff="figure">3D figure on Hi3D</button>
+                <label class="btn ghost" for="mesh-file" id="btn-upload-model">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 15v3.5A1.5 1.5 0 0 0 5.5 20h13a1.5 1.5 0 0 0 1.5-1.5V15"/></svg>
                   Upload 3D model
                 </label>
-                <a class="btn ghost" href="https://www.hi3d.ai" target="_blank" rel="noopener">Open Hi3D</a>
+              </div>
+              <div class="handoff" id="handoff" hidden>
+                <ol class="handoff-steps">
+                  <li><b>Drag these photos</b> into the Hi3D upload box (or use the saved copy in Downloads).
+                    <div class="handoff-photos" id="handoff-photos"></div></li>
+                  <li><b>Paste the description</b> into Hi3D's prompt box. It is already copied.
+                    <textarea id="handoff-prompt" rows="3" readonly></textarea>
+                    <button type="button" class="btn sm ghost" id="handoff-copy">Copy again</button></li>
+                  <li><b>Generate, then Download</b> the model (GLB or STL).
+                    <span class="handoff-watch" id="handoff-watch">
+                      <button type="button" class="btn sm" id="handoff-folder">Bring it back by itself: choose my Downloads folder</button>
+                      <span class="small muted" id="handoff-status"></span>
+                    </span></li>
+                </ol>
+                <div class="handoff-foot">
+                  <a class="btn sm ghost" id="handoff-open" href="https://www.hi3d.ai/workspace?panel=relief" target="hi3d" rel="noopener">Open Hi3D again</a>
+                  <button type="button" class="btn sm ghost" id="handoff-close">Close</button>
+                </div>
               </div>
             </div>
 

@@ -4,9 +4,13 @@
 
 Built for the **Build for Malaysia AI Hackathon 2026** (Track 01 + Hi3D AI 3D special track).
 
-**Live demo:** https://sentuh.onrender.com  ·  Studio: https://sentuh.onrender.com/studio  ·  Demo tile tap page: https://sentuh.onrender.com/t/menara
+**Live demo:** https://sentuh.onrender.com  ·  Studio: https://sentuh.onrender.com/studio  ·  Demo tile tap page: https://sentuh.onrender.com/t/bunga1
 
-![The Petronas Twin Towers showcase tile in the Studio](docs/screenshots/studio-tile.jpg)
+![A Hi3D hibiscus standing on an 80 × 60 mm SENTUH tile, in sand-coloured filament](docs/screenshots/hibiscus-sand.jpg)
+
+| | | |
+| --- | --- | --- |
+| ![Top view: hibiscus, Braille title and NFC ring](docs/screenshots/hibiscus-jade-top.jpg) | ![Side view of the jade tile](docs/screenshots/hibiscus-jade-side.jpg) | ![The finished idea: a red hibiscus relief tile with its Braille title](docs/screenshots/hibiscus-relief-concept.jpg) |
 
 ## Showcase tile: the Petronas Twin Towers
 
@@ -19,21 +23,22 @@ What the fingers find on the tile (90 × 130 mm, prints in about 1 h 8 min, abou
 - The **eight-pointed star** floor plan (from Islamic geometric art) as sharp ridges along each tower.
 - The Braille title **petronas**, and an NFC ring that tells the story in BM, English, 中文 and தமிழ், with three facts each.
 
-We designed this model ourselves in code (`scripts/make-petronas.mjs`): a half relief with a flat back so it prints without supports, with the pinnacles and the bridge drawn thicker than real so a fingertip can find them. Try it: [tap page](https://sentuh.onrender.com/t/menara) or open it from the Library in the [Studio](https://sentuh.onrender.com/studio).
+We designed this model ourselves in code (`scripts/make-petronas.mjs`): a half relief with a flat back so it prints without supports, with the pinnacles and the bridge drawn thicker than real so a fingertip can find them. Try it: [tap page](https://sentuh.onrender.com/t/menara), or open "Petronas Twin Towers" from the Library in the [Studio](https://sentuh.onrender.com/studio).
 
-<img src="docs/screenshots/petronas-tile.jpg" alt="The Petronas Twin Towers tile: two towers, skybridge, Braille title and NFC ring" width="520">
 
 ## Important for judges: Hi3D credits
 
 Our **Hi3D API balance is 0 credits**, so the "Make it with Hi3D" buttons in step 3 cannot run on the demo. The full Hi3D API integration is in the code (`lib/hi3d.js`: token, image-to-relief, image-to-3D, polling, download) and works as soon as the API account has credits.
 
-To show the real Hi3D result anyway, use the **Hi3D website** path, which is built into the Studio:
+To get the real Hi3D result anyway, step 3 hands the job to the **Hi3D website** and brings the model back:
 
-1. Make the model at [hi3d.ai](https://www.hi3d.ai) with the same photo.
-2. Download it (GLB, STL, OBJ, FBX, 3MF or the ZIP).
-3. In the Studio, step 3 **Shape**, press **Upload a 3D model** (or drop the file on that step).
+1. Press **Relief on Hi3D** or **3D figure on Hi3D**. The right Hi3D panel opens in a new tab ([relief](https://www.hi3d.ai/workspace?panel=relief) or [generate 3D](https://www.hi3d.ai/workspace?panel=generate-3d)).
+2. SENTUH copies a description written for touch (the subject, "flat back, bold outlines, deep gaps", the AI's touch tips, and how many photos there are), saves the step 1 photos to Downloads, and shows them ready to drag into Hi3D.
+3. Paste, generate, download. In Chrome or Edge, choose the Downloads folder once: SENTUH watches it, imports the model the moment the download finishes, and moves on to **step 4**. In other browsers, drop the file on the card.
 
-The Studio reads and simplifies the model on your own device first (a 5-million-triangle, 115 MB Hi3D file becomes about 300k triangles and 15 MB), then places it standing on the tile. **Standing / Lying down** under the model list switches the pose. The Studio always offers this, and it is the path to use while the API balance is 0.
+A web page is not allowed to fill in another website's form or press its buttons, so the paste and the Generate click stay with the user. Everything around them is automatic.
+
+Big Hi3D files are read and simplified on your own device first (a 5-million-triangle, 115 MB file becomes about 300k triangles and 15 MB). **Standing / Lying down** under the model list switches the pose.
 
 ## Screenshots
 
