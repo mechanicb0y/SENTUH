@@ -1,0 +1,130 @@
+{
+ "id": "menara",
+ "createdAt": "2026-12-05T08:10:00.000Z",
+ "taps": {
+  "total": 0,
+  "byLang": {},
+  "listens": 0
+ },
+ "prints": [],
+ "audio": {},
+ "subject": "Petronas Twin Towers",
+ "category": "building",
+ "title": {
+  "ms": "Menara Berkembar Petronas",
+  "en": "Petronas Twin Towers",
+  "zh": "国油双峰塔",
+  "ta": "பெட்ரோனாஸ் இரட்டைக் கோபுரங்கள்"
+ },
+ "tour": {
+  "en": "Put both hands at the bottom of the tile. Two tall towers rise side by side. Follow one tower up with a finger: it goes straight for most of its height, then steps in again and again, each step narrower, until it ends in a thin needle with small rings. Now go back to the middle. Between the towers you can feel a flat bridge, and under it two slanted legs that meet in the middle, like an upside-down letter V. Feel the sides of a tower: many sharp points, like a star. At the bottom, cross the raised line and read the Braille: petronas.",
+  "ms": "Letakkan kedua-dua tangan di bahagian bawah jubin. Dua menara tinggi berdiri bersebelahan. Ikut satu menara ke atas dengan jari: ia lurus untuk sebahagian besar ketinggiannya, kemudian mengecil berperingkat-peringkat, setiap peringkat lebih sempit, hingga berakhir dengan jarum yang halus bergelang kecil. Sekarang kembali ke tengah. Di antara kedua-dua menara ada jambatan yang rata, dan di bawahnya dua kaki condong yang bertemu di tengah, seperti huruf V terbalik. Rasakan sisi menara: banyak bucu tajam, seperti bintang. Di bawah, lalui garis timbul dan baca tulisan Braille: petronas.",
+  "zh": "把双手放在瓷砖的底部。两座高塔并排立起。用手指沿着其中一座往上摸：它大部分是笔直的，然后一层一层往里收，越来越窄，最后变成一根细细的尖针，上面有几个小圆环。现在回到中间。两座塔之间有一座平平的天桥，桥下有两根斜撑，在中间相交，像倒过来的字母V。摸摸塔的侧面：有很多尖角，像一颗星星。最后往下，摸过凸起的横线，读一读下面的盲文。",
+  "ta": "ஓட்டின் கீழ்ப் பகுதியில் இரு கைகளையும் வையுங்கள். இரண்டு உயரமான கோபுரங்கள் அருகருகே எழுகின்றன. ஒரு கோபுரத்தை விரலால் மேலே தொடருங்கள்: பெரும்பாலான உயரம் நேராகச் செல்கிறது, பிறகு படிப்படியாக உள்ளே குறுகி, ஒவ்வொரு படியும் மேலும் குறுகலாகி, சிறிய வளையங்களுடன் ஒரு மெல்லிய ஊசியில் முடிகிறது. இப்போது நடுவுக்குத் திரும்புங்கள். இரு கோபுரங்களுக்கும் இடையில் ஒரு தட்டையான பாலம் உள்ளது, அதன் கீழே இரண்டு சாய்ந்த கால்கள் நடுவில் சந்திக்கின்றன, தலைகீழான V எழுத்து போல. கோபுரத்தின் பக்கங்களைத் தொடுங்கள்: நட்சத்திரம் போல பல கூர்மையான முனைகள். கீழே, உயர்ந்த கோட்டைக் கடந்து பிரெய்ல் எழுத்தைப் படியுங்கள்."
+ },
+ "facts": {
+  "en": [
+   "At 452 metres, the Petronas Twin Towers are the tallest twin towers in the world, and were the tallest buildings on Earth from 1998 to 2004.",
+   "Each floor is shaped like an eight-pointed star, a pattern from Islamic art, made from two squares turned against each other.",
+   "The skybridge joins the towers 170 metres up, on floors 41 and 42. It is not fixed tight: it slides a little so the towers can sway in the wind."
+  ],
+  "ms": [
+   "Dengan ketinggian 452 meter, Menara Berkembar Petronas ialah menara berkembar tertinggi di dunia, dan bangunan tertinggi di dunia dari 1998 hingga 2004.",
+   "Setiap tingkat berbentuk bintang lapan bucu, corak daripada seni Islam, yang terbentuk daripada dua segi empat sama yang bersilang.",
+   "Jambatan langit menyambungkan kedua-dua menara pada ketinggian 170 meter, di tingkat 41 dan 42. Ia tidak diikat ketat: ia boleh bergerak sedikit supaya menara boleh bergoyang ditiup angin."
+  ],
+  "zh": [
+   "国油双峰塔高452米，是世界上最高的双子塔，1998年至2004年间也是全世界最高的建筑。",
+   "每一层楼的形状都是一颗八角星，这是来自伊斯兰艺术的图案，由两个互相转开的正方形组成。",
+   "天桥在170米高的41楼和42楼连接两座塔。它没有被固定死，可以稍微滑动，让高塔在风中摇摆。"
+  ],
+  "ta": [
+   "452 மீட்டர் உயரமுள்ள பெட்ரோனாஸ் இரட்டைக் கோபுரங்கள் உலகின் மிக உயரமான இரட்டைக் கோபுரங்கள். 1998 முதல் 2004 வரை உலகின் மிக உயரமான கட்டடங்களாகவும் இருந்தன.",
+   "ஒவ்வொரு தளமும் எட்டு முனை நட்சத்திர வடிவில் உள்ளது. இது இஸ்லாமியக் கலையிலிருந்து வந்த வடிவம், ஒன்றுக்கொன்று திருப்பிய இரண்டு சதுரங்களால் ஆனது.",
+   "வான்பாலம் 170 மீட்டர் உயரத்தில், 41 மற்றும் 42ஆம் தளங்களில் இரு கோபுரங்களையும் இணைக்கிறது. அது இறுக்கமாகப் பொருத்தப்படவில்லை: காற்றில் கோபுரங்கள் அசைய அது சற்று நகர்கிறது."
+  ]
+ },
+ "braille": {
+  "lang": "ms",
+  "text": "petronas"
+ },
+ "touch_tips": "Drawn as a half relief with a flat back. The pinnacles and the skybridge are thicker than real so a fingertip can find them.",
+ "approved": true,
+ "approvedBy": "SENTUH team",
+ "settings": {
+  "width": 90,
+  "depth": 130,
+  "thickness": 3,
+  "corner": 5,
+  "margin": 4,
+  "orientCut": true,
+  "braille": "",
+  "capitals": false,
+  "dotHeight": 0.5,
+  "maxLines": 2,
+  "divider": true,
+  "ring": true,
+  "tagDiameter": 25,
+  "ringHeight": 1.6,
+  "ringWall": 2.2,
+  "embedTag": true,
+  "layerHeight": 0.2,
+  "modelMaxHeight": 8,
+  "modelSink": 0.4,
+  "rotX": 0,
+  "rotZ": 0,
+  "mirror": false,
+  "modelScale": 1
+ },
+ "model": {
+  "kind": "upload",
+  "url": "/files/models/petronas-towers.stl",
+  "ext": "stl",
+  "baseRot": {
+   "rotX": 0,
+   "rotY": 0
+  },
+  "pose": "lie",
+  "params": null,
+  "label": "Petronas Twin Towers relief (made by SENTUH)",
+  "taskId": null
+ },
+ "defaultLang": "ms",
+ "photo": "/files/uploads/menara.jpg",
+ "updatedAt": "2026-12-05T08:03:56.451Z",
+ "voice": {
+  "en-facts": {
+   "url": "/files/audio/menara-ai-en-facts-1796457746604.wav",
+   "text": "At 452 metres, the Petronas Twin Towers are the tallest twin towers in the world, and were the tallest buildings on Earth from 1998 to 2004. Each floor is shaped like an eight-pointed star, a pattern from Islamic art, made from two squares turned against each other. The skybridge joins the towers 170 metres up, on floors 41 and 42. It is not fixed tight: it slides a little so the towers can sway in the wind."
+  },
+  "ms-facts": {
+   "url": "/files/audio/menara-ai-ms-facts-1796457747594.wav",
+   "text": "Dengan ketinggian 452 meter, Menara Berkembar Petronas ialah menara berkembar tertinggi di dunia, dan bangunan tertinggi di dunia dari 1998 hingga 2004. Setiap tingkat berbentuk bintang lapan bucu, corak daripada seni Islam, yang terbentuk daripada dua segi empat sama yang bersilang. Jambatan langit menyambungkan kedua-dua menara pada ketinggian 170 meter, di tingkat 41 dan 42. Ia tidak diikat ketat: ia boleh bergerak sedikit supaya menara boleh bergoyang ditiup angin."
+  },
+  "zh-facts": {
+   "url": "/files/audio/menara-ai-zh-facts-1796457592470.wav",
+   "text": "国油双峰塔高452米，是世界上最高的双子塔，1998年至2004年间也是全世界最高的建筑。 每一层楼的形状都是一颗八角星，这是来自伊斯兰艺术的图案，由两个互相转开的正方形组成。 天桥在170米高的41楼和42楼连接两座塔。它没有被固定死，可以稍微滑动，让高塔在风中摇摆。"
+  },
+  "ta": {
+   "url": "/files/audio/menara-ai-ta-1796457596113.wav",
+   "text": "ஓட்டின் கீழ்ப் பகுதியில் இரு கைகளையும் வையுங்கள். இரண்டு உயரமான கோபுரங்கள் அருகருகே எழுகின்றன. ஒரு கோபுரத்தை விரலால் மேலே தொடருங்கள்: பெரும்பாலான உயரம் நேராகச் செல்கிறது, பிறகு படிப்படியாக உள்ளே குறுகி, ஒவ்வொரு படியும் மேலும் குறுகலாகி, சிறிய வளையங்களுடன் ஒரு மெல்லிய ஊசியில் முடிகிறது. இப்போது நடுவுக்குத் திரும்புங்கள். இரு கோபுரங்களுக்கும் இடையில் ஒரு தட்டையான பாலம் உள்ளது, அதன் கீழே இரண்டு சாய்ந்த கால்கள் நடுவில் சந்திக்கின்றன, தலைகீழான V எழுத்து போல. கோபுரத்தின் பக்கங்களைத் தொடுங்கள்: நட்சத்திரம் போல பல கூர்மையான முனைகள். கீழே, உயர்ந்த கோட்டைக் கடந்து பிரெய்ல் எழுத்தைப் படியுங்கள்."
+  },
+  "ta-facts": {
+   "url": "/files/audio/menara-ai-ta-facts-1796457596456.wav",
+   "text": "452 மீட்டர் உயரமுள்ள பெட்ரோனாஸ் இரட்டைக் கோபுரங்கள் உலகின் மிக உயரமான இரட்டைக் கோபுரங்கள். 1998 முதல் 2004 வரை உலகின் மிக உயரமான கட்டடங்களாகவும் இருந்தன. ஒவ்வொரு தளமும் எட்டு முனை நட்சத்திர வடிவில் உள்ளது. இது இஸ்லாமியக் கலையிலிருந்து வந்த வடிவம், ஒன்றுக்கொன்று திருப்பிய இரண்டு சதுரங்களால் ஆனது. வான்பாலம் 170 மீட்டர் உயரத்தில், 41 மற்றும் 42ஆம் தளங்களில் இரு கோபுரங்களையும் இணைக்கிறது. அது இறுக்கமாகப் பொருத்தப்படவில்லை: காற்றில் கோபுரங்கள் அசைய அது சற்று நகர்கிறது."
+  },
+  "zh": {
+   "url": "/files/audio/menara-ai-zh-1796457600395.wav",
+   "text": "把双手放在瓷砖的底部。两座高塔并排立起。用手指沿着其中一座往上摸：它大部分是笔直的，然后一层一层往里收，越来越窄，最后变成一根细细的尖针，上面有几个小圆环。现在回到中间。两座塔之间有一座平平的天桥，桥下有两根斜撑，在中间相交，像倒过来的字母V。摸摸塔的侧面：有很多尖角，像一颗星星。最后往下，摸过凸起的横线，读一读下面的盲文。"
+  },
+  "en": {
+   "url": "/files/audio/menara-ai-en-1796457747305.wav",
+   "text": "Put both hands at the bottom of the tile. Two tall towers rise side by side. Follow one tower up with a finger: it goes straight for most of its height, then steps in again and again, each step narrower, until it ends in a thin needle with small rings. Now go back to the middle. Between the towers you can feel a flat bridge, and under it two slanted legs that meet in the middle, like an upside-down letter V. Feel the sides of a tower: many sharp points, like a star. At the bottom, cross the raised line and read the Braille: petronas."
+  },
+  "ms": {
+   "url": "/files/audio/menara-ai-ms-1796457747821.wav",
+   "text": "Letakkan kedua-dua tangan di bahagian bawah jubin. Dua menara tinggi berdiri bersebelahan. Ikut satu menara ke atas dengan jari: ia lurus untuk sebahagian besar ketinggiannya, kemudian mengecil berperingkat-peringkat, setiap peringkat lebih sempit, hingga berakhir dengan jarum yang halus bergelang kecil. Sekarang kembali ke tengah. Di antara kedua-dua menara ada jambatan yang rata, dan di bawahnya dua kaki condong yang bertemu di tengah, seperti huruf V terbalik. Rasakan sisi menara: banyak bucu tajam, seperti bintang. Di bawah, lalui garis timbul dan baca tulisan Braille: petronas."
+  }
+ },
+ "photos": []
+}

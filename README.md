@@ -4,9 +4,24 @@
 
 Built for the **Build for Malaysia AI Hackathon 2026** (Track 01 + Hi3D AI 3D special track).
 
-**Live demo:** https://sentuh.onrender.com  ·  Studio: https://sentuh.onrender.com/studio  ·  Demo tile tap page: https://sentuh.onrender.com/t/bunga1
+**Live demo:** https://sentuh.onrender.com  ·  Studio: https://sentuh.onrender.com/studio  ·  Demo tile tap page: https://sentuh.onrender.com/t/menara
 
-![The Studio with a Hi3D hibiscus standing on an 80 × 60 mm tile](docs/screenshots/studio-tile.jpg)
+![The Petronas Twin Towers showcase tile in the Studio](docs/screenshots/studio-tile.jpg)
+
+## Showcase tile: the Petronas Twin Towers
+
+Every Malaysian child knows the Petronas Twin Towers by name, but a blind student has never been able to *see* them, and no school or university can put a 452-metre building in their hands. A photo or a model in a glass case does not help either. This is exactly the kind of thing SENTUH is for: something too big, too far or too fragile to touch, shrunk onto a palm-sized tile the student is allowed to explore with both hands.
+
+What the fingers find on the tile (90 × 130 mm, prints in about 1 h 8 min, about RM 1.92):
+
+- **Two towers side by side**, straight for most of their height, then **stepping in seven times** to a thin **pinnacle with rings**.
+- The **double-deck skybridge** between them on floors 41 and 42, and its **upside-down V** of support legs.
+- The **eight-pointed star** floor plan (from Islamic geometric art) as sharp ridges along each tower.
+- The Braille title **petronas**, and an NFC ring that tells the story in BM, English, 中文 and தமிழ், with three facts each.
+
+We designed this model ourselves in code (`scripts/make-petronas.mjs`): a half relief with a flat back so it prints without supports, with the pinnacles and the bridge drawn thicker than real so a fingertip can find them. Try it: [tap page](https://sentuh.onrender.com/t/menara) or open it from the Library in the [Studio](https://sentuh.onrender.com/studio).
+
+<img src="docs/screenshots/petronas-tile.jpg" alt="The Petronas Twin Towers tile: two towers, skybridge, Braille title and NFC ring" width="520">
 
 ## Important for judges: Hi3D credits
 
@@ -18,7 +33,7 @@ To show the real Hi3D result anyway, use the **Hi3D website** path, which is bui
 2. Download it (GLB, STL, OBJ, FBX, 3MF or the ZIP).
 3. In the Studio, step 3 **Shape**, press **Upload a 3D model** (or drop the file on that step).
 
-The Studio reads and simplifies the model on your own device first (a 5-million-triangle, 115 MB Hi3D file becomes about 300k triangles and 15 MB), then places it standing on the tile. **Standing / Lying down** under the model list switches the pose. The demo tile `bunga1` was made exactly this way.
+The Studio reads and simplifies the model on your own device first (a 5-million-triangle, 115 MB Hi3D file becomes about 300k triangles and 15 MB), then places it standing on the tile. **Standing / Lying down** under the model list switches the pose. The Studio always offers this, and it is the path to use while the API balance is 0.
 
 ## Screenshots
 
@@ -136,8 +151,9 @@ public/js/braille.js Braille conversion and cell counting
 public/js/relief.js  Offline photo-to-relief generator
 public/js/pins.js    Interactive pin-field background
 data/                Saved tiles, photos, models, audio, print files (git-ignored)
-seed/                Demo tile copied into data/ on first start
+seed/                Showcase tile (Petronas Twin Towers) copied into data/ on first start
 render.yaml          Render blueprint (free web service)
 scripts/selftest.mjs Builds and checks the print files
+scripts/make-petronas.mjs Builds the showcase Petronas relief
 scripts/tunnel.mjs   Free HTTPS tunnel for phones (tunnel.bat)
 ```
